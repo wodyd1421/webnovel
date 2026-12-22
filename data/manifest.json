@@ -9,25 +9,34 @@
       "englishTitle": "NEMESIS · 09",
       "accent": "cyan",
       "cover": "./assets/cover-nemesis9.jpg",
-      "badge": "NEW · 1부 완결",
-      "shortMeta": "정사 21~100화 · 32.6만 자",
+      "badge": "NEW · 1~100화 완결",
+      "shortMeta": "제1부 1~100화 · 44.6만 자",
       "tags": [
-        { "text": "탑등반 · SF 군단", "cls": "tag-cyan" },
-        { "text": "가챠 · 생중계", "cls": "tag-crimson" },
-        { "text": "1,000화 대장정", "cls": "" }
+        {
+          "text": "탑등반 · SF 군단",
+          "cls": "tag-cyan"
+        },
+        {
+          "text": "가챠 · 생중계",
+          "cls": "tag-crimson"
+        },
+        {
+          "text": "1,000화 대장정",
+          "cls": ""
+        }
       ],
-      "searchPlaceholder": "회차 번호나 키워드 검색 (예: 26, 카르나스, 밀러, 발키리아)",
+      "searchPlaceholder": "회차 번호나 키워드 검색 (예: 1, 아르겔라이어, 카르나스, 밀러)",
       "editions": [
         {
           "id": "nemesis9",
-          "name": "정사 · 제1부 완결 (21~100화)",
+          "name": "제1부 완결 (1~100화)",
           "shortName": "네메시스-9",
-          "badge": "원작 20화 직결",
-          "tagline": "EX급 아공간 초월 도시 · 영웅/전설 기체 가챠 · 백진성 생중계 · 남미 카르멘 결전까지",
-          "status": "정사 21~100화 완결 (80편)",
-          "episodeCount": 80,
-          "startEpisode": 21,
-          "totalChars": 326403,
+          "badge": "1~100화 전체 수록",
+          "tagline": "EX급 아공간 초월 도시 · 영웅/전설 기체 가챠 · 백진성 생중계 · 남미 카르멘 결전까지 100화 정주행",
+          "status": "제1부 1~100화 완결 (100편)",
+          "episodeCount": 100,
+          "startEpisode": 1,
+          "totalChars": 446167,
           "chunkSize": 10
         }
       ]
@@ -42,9 +51,18 @@
       "badge": "3개 에디션 · 100화",
       "shortMeta": "v10 / v8 / v6 수록",
       "tags": [
-        { "text": "다크 판타지", "cls": "tag-crimson" },
-        { "text": "흑마법 · 소켓", "cls": "tag-cyan" },
-        { "text": "1,000화 대장정", "cls": "" }
+        {
+          "text": "다크 판타지",
+          "cls": "tag-crimson"
+        },
+        {
+          "text": "흑마법 · 소켓",
+          "cls": "tag-cyan"
+        },
+        {
+          "text": "1,000화 대장정",
+          "cls": ""
+        }
       ],
       "searchPlaceholder": "회차 번호나 키워드 검색 (예: 28, 모르, 경매, 레이나)",
       "editions": [
