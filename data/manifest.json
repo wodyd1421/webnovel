@@ -1,0 +1,40 @@
+{
+  "title": "네크로-소켓",
+  "englishTitle": "NECRO-SOCKET",
+  "subtitle": "심장 뜯긴 천재 흑마법사의 1,000화 대장정",
+  "editions": [
+    {
+      "id": "v10",
+      "name": "v10 · 0서클 폐인 슬로우번",
+      "shortName": "v10 0서클",
+      "badge": "최신 · 50화까지 0서클",
+      "tagline": "심장 뜯긴 0서클 폐인의 50화 처절한 생존기 → 50화 1서클 첫 각성 · 91화 2서클 돌파",
+      "status": "연재중 (1~3화 + 100화 설계서)",
+      "episodeCount": 3,
+      "totalChars": 14474,
+      "chunkSize": 10
+    },
+    {
+      "id": "v8",
+      "name": "v8 · 군고구마×핵사이다 풍부판",
+      "shortName": "v8 고구마",
+      "badge": "풍부한 서사 · 1~50화",
+      "tagline": "체급 벽·권력 압류·모르의 희생·레이나 완패까지 피와 눈물이 살아 있는 50화",
+      "status": "50화 수록",
+      "episodeCount": 50,
+      "totalChars": 294612,
+      "chunkSize": 10
+    },
+    {
+      "id": "v6",
+      "name": "v6 · 초경쾌 1인칭 도파민판",
+      "shortName": "v6 완결",
+      "badge": "1부 100화 완결",
+      "tagline": "전략 0% · 쉬운 1인칭 · 코어 파밍·경매 돈벼락·생중계 드립으로 달리는 100화 정주행",
+      "status": "1부 100화 완결",
+      "episodeCount": 100,
+      "totalChars": 399235,
+      "chunkSize": 10
+    }
+  ]
+}
