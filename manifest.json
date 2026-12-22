@@ -1,7 +1,7 @@
 {
-  "name": "회로를 갈아끼우는 천재 흑마법사 · 네크로-소켓",
-  "short_name": "네크로-소켓",
-  "description": "심장 뜯긴 천재 흑마법사의 1,000화 대장정 모바일 웹소설 리더",
+  "name": "내 서재 · 웹소설 라이브러리",
+  "short_name": "내 서재",
+  "description": "직접 만든 웹소설을 모아 읽는 모바일 웹소설 라이브러리",
   "start_url": "./index.html",
   "display": "standalone",
   "orientation": "portrait",

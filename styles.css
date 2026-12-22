@@ -1227,3 +1227,160 @@ input[type="range"] {
     font-size: 23px;
   }
 }
+
+
+/* ================= MULTI-NOVEL BOOKSHELF & ACCENTS ================= */
+.shelf-section {
+  margin-bottom: 22px;
+}
+
+.shelf-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.shelf-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.9);
+  letter-spacing: -0.01em;
+}
+
+.shelf-count {
+  font-size: 11.5px;
+  color: rgba(255, 255, 255, 0.56);
+}
+
+.novel-shelf {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.novel-shelf::-webkit-scrollbar {
+  display: none;
+}
+
+.novel-card {
+  flex: 0 0 auto;
+  min-width: 240px;
+  max-width: 290px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 12px 9px 9px;
+  border-radius: 14px;
+  text-align: left;
+  background: rgba(18, 22, 33, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(12px);
+  transition: border-color 0.18s, background 0.18s, transform 0.15s, box-shadow 0.18s;
+}
+.novel-card:active {
+  transform: scale(0.98);
+}
+
+.novel-card.active[data-accent="cyan"] {
+  background: linear-gradient(135deg, rgba(14, 116, 144, 0.34), rgba(15, 23, 42, 0.85));
+  border-color: rgba(103, 232, 249, 0.75);
+  box-shadow: 0 6px 22px rgba(6, 182, 212, 0.22);
+}
+
+.novel-card.active[data-accent="crimson"] {
+  background: linear-gradient(135deg, rgba(185, 28, 28, 0.34), rgba(15, 23, 42, 0.85));
+  border-color: rgba(239, 68, 68, 0.78);
+  box-shadow: 0 6px 22px rgba(239, 68, 68, 0.22);
+}
+
+.novel-thumb-wrap {
+  flex-shrink: 0;
+  width: 44px;
+  aspect-ratio: 2 / 3;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+}
+
+.novel-thumb {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.novel-card-body {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.novel-card-badge {
+  display: inline-block;
+  align-self: flex-start;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 1.5px 6px;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #cbd5e1;
+}
+.novel-card.active[data-accent="cyan"] .novel-card-badge {
+  background: rgba(103, 232, 249, 0.2);
+  color: #a5f3fc;
+}
+.novel-card.active[data-accent="crimson"] .novel-card-badge {
+  background: rgba(239, 68, 68, 0.24);
+  color: #fca5a5;
+}
+
+.novel-card-title {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.novel-card-meta {
+  font-size: 11px;
+  color: rgba(203, 213, 225, 0.78);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Cyan Accent Override for Sci-Fi Novels (e.g. Nemesis-9) */
+.hero[data-accent="cyan"] .book-title span {
+  color: #38bdf8;
+}
+.hero[data-accent="cyan"] .cover-glow {
+  box-shadow: inset 0 0 26px rgba(56, 189, 248, 0.28);
+}
+.hero[data-accent="cyan"] .btn-primary {
+  background: linear-gradient(135deg, #0ea5e9 0%, #0369a1 100%);
+  box-shadow: 0 8px 24px rgba(14, 165, 233, 0.35);
+}
+
+.edition-grid.single-col {
+  grid-template-columns: 1fr;
+}
+.edition-grid.two-col {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+@media (max-width: 640px) {
+  .novel-card {
+    min-width: 215px;
+    max-width: 250px;
+  }
+  .edition-grid.two-col {
+    grid-template-columns: 1fr;
+  }
+}

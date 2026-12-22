@@ -7,6 +7,7 @@
     readMap: 'necro_socket_read_v1',
     bookmarks: 'necro_socket_bookmarks_v1',
     lastRead: 'necro_socket_last_v1',
+    lastReadByNovel: 'my_novel_archive_last_by_novel_v1',
   };
 
   const DEFAULT_SETTINGS = {
@@ -32,7 +33,8 @@
 
   const state = {
     manifest: null,
-    activeEditionId: 'v6',
+    activeNovelId: null,
+    activeEditionId: null,
     tocCache: {},
     chunkCache: {},
     currentEp: null,
@@ -46,6 +48,7 @@
     readMap: loadJSON(STORAGE_KEYS.readMap, {}),
     bookmarks: loadJSON(STORAGE_KEYS.bookmarks, {}),
     lastRead: loadJSON(STORAGE_KEYS.lastRead, null),
+    lastReadByNovel: loadJSON(STORAGE_KEYS.lastReadByNovel, {}),
   };
 
   const $ = (id) => document.getElementById(id);
@@ -53,7 +56,12 @@
   function loadJSON(key, fallback) {
     try {
       const raw = localStorage.getItem(key);
-      return raw ? { ...fallback, ...JSON.parse(raw) } : structuredClone(fallback);
+      if (!raw) return structuredClone(fallback);
+      const parsed = JSON.parse(raw);
+      if (fallback && typeof fallback === 'object' && !Array.isArray(fallback)) {
+        return { ...fallback, ...parsed };
+      }
+      return parsed;
     } catch {
       return structuredClone(fallback);
     }
@@ -77,7 +85,7 @@
   }
 
   function escapeHTML(str) {
-    return str
+    return String(str)
       .replace(/&/g, '&amp;')
       .replace(/</g, '&lt;')
       .replace(/>/g, '&gt;')
@@ -90,6 +98,33 @@
 
   function epKey(edId, epNum) {
     return `${edId}:${epNum}`;
+  }
+
+  /* ================= NOVEL / EDITION LOOKUP ================= */
+  function getNovels() {
+    return state.manifest?.novels || [];
+  }
+
+  function getNovel(novelId) {
+    return getNovels().find((n) => n.id === novelId) || getNovels()[0];
+  }
+
+  function findByEditionId(edId) {
+    for (const novel of getNovels()) {
+      const ed = (novel.editions || []).find((e) => e.id === edId);
+      if (ed) return { novel, ed };
+    }
+    const firstNovel = getNovels()[0];
+    return { novel: firstNovel, ed: firstNovel?.editions?.[0] };
+  }
+
+  function getActiveNovel() {
+    return getNovel(state.activeNovelId);
+  }
+
+  function getActiveEdition() {
+    const novel = getActiveNovel();
+    return (novel?.editions || []).find((e) => e.id === state.activeEditionId) || novel?.editions?.[0];
   }
 
   /* ================= SETTINGS ================= */
@@ -119,12 +154,30 @@
   /* ================= DATA FETCHING ================= */
   async function fetchManifest() {
     const res = await fetch('./data/manifest.json');
-    state.manifest = await res.json();
-    if (state.lastRead && state.manifest.editions.some((e) => e.id === state.lastRead.edId)) {
-      state.activeEditionId = state.lastRead.edId;
-    } else {
-      state.activeEditionId = state.manifest.editions[0].id;
+    const raw = await res.json();
+    // Backward-compatible wrapper if legacy flat editions format ever appears
+    if (!raw.novels && raw.editions) {
+      raw.novels = [
+        {
+          id: 'default',
+          title: raw.title || '웹소설',
+          titleHtml: escapeHTML(raw.title || '웹소설'),
+          englishTitle: raw.englishTitle || 'NOVEL',
+          accent: 'crimson',
+          cover: './assets/cover.jpg',
+          badge: `${raw.editions.length}개 에디션`,
+          shortMeta: raw.subtitle || '',
+          tags: [],
+          editions: raw.editions,
+        },
+      ];
     }
+    state.manifest = raw;
+
+    // Default to newest featured novel unless hash overrides it
+    const defaultNovel = getNovels()[0];
+    state.activeNovelId = defaultNovel.id;
+    state.activeEditionId = defaultNovel.editions[0].id;
   }
 
   async function getToc(edId) {
@@ -136,31 +189,56 @@
   }
 
   async function getEpisode(edId, epNum) {
-    const edMeta = state.manifest.editions.find((e) => e.id === edId);
+    const toc = await getToc(edId);
+    const { ed: edMeta } = findByEditionId(edId);
     const chunkSize = edMeta ? edMeta.chunkSize : 10;
-    const chunkIdx = Math.floor((epNum - 1) / chunkSize) + 1;
+    const epEntry = (toc.episodes || []).find((e) => e.num === epNum);
+    const startEp = edMeta?.startEpisode || (toc.episodes?.[0]?.num ?? 1);
+    const chunkIdx = epEntry?.chunk || Math.floor((epNum - startEp) / chunkSize) + 1;
     const key = `${edId}:${chunkIdx}`;
+
     if (!state.chunkCache[key]) {
       const padded = String(chunkIdx).padStart(2, '0');
       const res = await fetch(`./data/${edId}/chunk_${padded}.json`);
       state.chunkCache[key] = await res.json();
     }
+
     // Prefetch next chunk smoothly when near boundary
-    if (epNum % chunkSize >= chunkSize - 1) {
-      const nextIdx = chunkIdx + 1;
-      const maxChunk = Math.ceil((edMeta?.episodeCount || 0) / chunkSize);
-      const nextKey = `${edId}:${nextIdx}`;
-      if (nextIdx <= maxChunk && !state.chunkCache[nextKey]) {
-        fetch(`./data/${edId}/chunk_${String(nextIdx).padStart(2, '0')}.json`)
+    const epIdx = (toc.episodes || []).findIndex((e) => e.num === epNum);
+    const nextEntry = epIdx >= 0 ? toc.episodes[epIdx + 1] : null;
+    if (nextEntry && nextEntry.chunk && nextEntry.chunk !== chunkIdx) {
+      const nextKey = `${edId}:${nextEntry.chunk}`;
+      if (!state.chunkCache[nextKey]) {
+        fetch(`./data/${edId}/chunk_${String(nextEntry.chunk).padStart(2, '0')}.json`)
           .then((r) => (r.ok ? r.json() : null))
           .then((d) => { if (d) state.chunkCache[nextKey] = d; })
           .catch(() => {});
       }
     }
+
     return state.chunkCache[key][String(epNum)];
   }
 
   /* ================= RICH WEBNOVEL RENDERER ================= */
+  function isCommentLine(s) {
+    return s.startsWith('- ') || s.startsWith('ㄴ') || s.startsWith('└');
+  }
+
+  function isStatusDetailLine(s) {
+    return (
+      s.startsWith('-') ||
+      s.startsWith('·') ||
+      s.startsWith('+') ||
+      s.startsWith('「') ||
+      s.startsWith('〈') ||
+      s.startsWith('《') ||
+      /^분류\s*:/.test(s) ||
+      /^등급\s*:/.test(s) ||
+      /^계급\s*:/.test(s) ||
+      /^기본모델\s*:/.test(s)
+    );
+  }
+
   function renderNovelBody(bodyText) {
     const rawLines = bodyText.split('\n');
     const blocks = [];
@@ -174,13 +252,13 @@
       }
 
       // Scene break
-      if (line === '· · ·' || line === '* * *' || line === '───') {
+      if (line === '· · ·' || line === '* * *' || line === '───' || line === '*') {
         blocks.push('<div class="scene-divider">◆ ◆ ◆</div>');
         i++;
         continue;
       }
 
-      // 【Core / Item Status Card】 (title + optional following '-' lines)
+      // 【Core / Item / Unit Status Card】
       if (line.startsWith('【')) {
         const title = line;
         const details = [];
@@ -188,12 +266,11 @@
         while (i < rawLines.length) {
           const next = rawLines[i].trim();
           if (!next) {
-            // Check if another '-' line follows one blank line
             const peek = (rawLines[i + 1] || '').trim();
-            if (peek.startsWith('-')) { i++; continue; }
+            if (isStatusDetailLine(peek)) { i++; continue; }
             break;
           }
-          if (next.startsWith('-')) {
+          if (isStatusDetailLine(next)) {
             details.push(next.replace(/^-\s*/, '· '));
             i++;
           } else {
@@ -207,12 +284,11 @@
         continue;
       }
 
-      // Community / Livestream Chat Feed: [Title] followed by '- comment' lines, OR standalone '- comment' cluster
+      // Community / Livestream Chat Feed: [Title] followed by '- '/'ㄴ'/'└' comment lines
       if (line.startsWith('[') && line.endsWith(']')) {
-        // Peek ahead skipping 1 blank line to see if '- ' comments follow
         let peekIdx = i + 1;
         while (peekIdx < rawLines.length && !rawLines[peekIdx].trim()) peekIdx++;
-        if (peekIdx < rawLines.length && rawLines[peekIdx].trim().startsWith('- ')) {
+        if (peekIdx < rawLines.length && isCommentLine(rawLines[peekIdx].trim())) {
           const header = line;
           const comments = [];
           i = peekIdx;
@@ -220,11 +296,11 @@
             const c = rawLines[i].trim();
             if (!c) {
               const p2 = (rawLines[i + 1] || '').trim();
-              if (p2.startsWith('- ')) { i++; continue; }
+              if (isCommentLine(p2)) { i++; continue; }
               break;
             }
-            if (c.startsWith('- ')) {
-              comments.push(c.slice(2));
+            if (isCommentLine(c)) {
+              comments.push(c.startsWith('- ') ? c.slice(2) : c);
               i++;
             } else {
               break;
@@ -245,10 +321,9 @@
           if (!next) {
             const p2 = (rawLines[i + 1] || '').trim();
             if (p2.startsWith('[') && p2.endsWith(']') && !p2.includes(' : ')) {
-              // check it doesn't start a chat block
               let p3 = i + 2;
               while (p3 < rawLines.length && !rawLines[p3].trim()) p3++;
-              if (!(p3 < rawLines.length && rawLines[p3].trim().startsWith('- '))) {
+              if (!(p3 < rawLines.length && isCommentLine(rawLines[p3].trim()))) {
                 i++;
                 continue;
               }
@@ -267,18 +342,18 @@
         continue;
       }
 
-      // Standalone '- ' chat cluster
-      if (line.startsWith('- ')) {
+      // Standalone '- ' / 'ㄴ' / '└' chat cluster
+      if (isCommentLine(line)) {
         const comments = [];
         while (i < rawLines.length) {
           const c = rawLines[i].trim();
           if (!c) {
             const p2 = (rawLines[i + 1] || '').trim();
-            if (p2.startsWith('- ')) { i++; continue; }
+            if (isCommentLine(p2)) { i++; continue; }
             break;
           }
-          if (c.startsWith('- ')) {
-            comments.push(c.slice(2));
+          if (isCommentLine(c)) {
+            comments.push(c.startsWith('- ') ? c.slice(2) : c);
             i++;
           } else {
             break;
@@ -356,51 +431,146 @@
     $('homeBookmarkCount').textContent = String(count);
   }
 
+  function renderNovelShelf() {
+    const novels = getNovels();
+    const shelf = $('novelShelf');
+    $('novelCountMeta').textContent = `총 ${novels.length}작품 수록`;
+    shelf.innerHTML = '';
+
+    for (const novel of novels) {
+      const isActive = novel.id === state.activeNovelId;
+      const card = document.createElement('button');
+      card.className = `novel-card ${isActive ? 'active' : ''}`;
+      card.dataset.accent = novel.accent || 'crimson';
+      card.innerHTML = `
+        <div class="novel-thumb-wrap">
+          <img src="${escapeHTML(novel.cover)}" alt="${escapeHTML(novel.title)}" class="novel-thumb" />
+        </div>
+        <div class="novel-card-body">
+          <span class="novel-card-badge">${escapeHTML(novel.badge || '')}</span>
+          <div class="novel-card-title">${escapeHTML(novel.title)}</div>
+          <div class="novel-card-meta">${escapeHTML(novel.shortMeta || '')}</div>
+        </div>
+      `;
+      card.addEventListener('click', () => selectNovel(novel.id));
+      shelf.appendChild(card);
+    }
+  }
+
+  function renderActiveNovelHero() {
+    const novel = getActiveNovel();
+    const ed = getActiveEdition();
+    if (!novel || !ed) return;
+
+    $('heroSection').setAttribute('data-accent', novel.accent || 'crimson');
+    $('heroBackdrop').style.backgroundImage = `url('${novel.cover}')`;
+    $('heroCoverImg').src = novel.cover;
+    $('heroCoverImg').alt = `${novel.title} 표지`;
+    $('heroBrandPill').textContent = state.manifest.siteBrand || 'MY NOVEL ARCHIVE';
+    $('heroBookTitle').innerHTML = novel.titleHtml || escapeHTML(novel.title);
+    $('activeEditionTagline').textContent = ed.tagline || '';
+
+    $('heroBookTags').innerHTML = (novel.tags || [])
+      .map((t) => `<span class="tag ${escapeHTML(t.cls || '')}">${escapeHTML(t.text)}</span>`)
+      .join('');
+
+    $('epSearchInput').placeholder = novel.searchPlaceholder || '회차 번호나 키워드 검색';
+    $('siteFooterTitle').textContent = `${state.manifest.siteName || '내 서재'} · ${novel.title}`;
+    document.title = `${novel.title} · ${state.manifest.siteName || '내 서재'}`;
+  }
+
   function updateResumeButton() {
-    const ed = state.manifest.editions.find((e) => e.id === state.activeEditionId);
-    const last = state.lastRead;
-    if (last && last.edId === state.activeEditionId) {
+    const novel = getActiveNovel();
+    const ed = getActiveEdition();
+    if (!novel || !ed) return;
+
+    const startEp = ed.startEpisode || 1;
+    const novelLast = state.lastReadByNovel[novel.id];
+    const fallbackLast = state.lastRead && findByEditionId(state.lastRead.edId).novel?.id === novel.id ? state.lastRead : null;
+    const last = novelLast || fallbackLast;
+
+    if (last && novel.editions.some((e) => e.id === last.edId)) {
+      const lastEd = novel.editions.find((e) => e.id === last.edId);
       const pct = state.progress[epKey(last.edId, last.epNum)] || 0;
       $('resumeBtnLabel').textContent = `이어 읽기 · 제${last.epNum}화`;
-      $('resumeBtnSub').textContent = `${ed.shortName} · ${Math.round(pct)}% 읽음`;
-      $('resumeBtn').onclick = () => openReader(last.edId, last.epNum, true);
-    } else if (last) {
-      const lastEd = state.manifest.editions.find((e) => e.id === last.edId);
-      const pct = state.progress[epKey(last.edId, last.epNum)] || 0;
-      $('resumeBtnLabel').textContent = `이어 읽기 · ${lastEd?.shortName || last.edId} 제${last.epNum}화`;
-      $('resumeBtnSub').textContent = `${Math.round(pct)}% 읽음`;
+      $('resumeBtnSub').textContent = `${lastEd.shortName} · ${Math.round(pct)}% 읽음`;
       $('resumeBtn').onclick = () => openReader(last.edId, last.epNum, true);
     } else {
-      $('resumeBtnLabel').textContent = `1화부터 첫 읽기`;
+      $('resumeBtnLabel').textContent = `${startEp}화부터 첫 읽기`;
       $('resumeBtnSub').textContent = `${ed.shortName} · 총 ${ed.episodeCount}화`;
-      $('resumeBtn').onclick = () => openReader(state.activeEditionId, 1, false);
+      $('resumeBtn').onclick = () => openReader(ed.id, startEp, false);
     }
   }
 
   function renderEditionGrid() {
+    const novel = getActiveNovel();
+    const ed = getActiveEdition();
+    if (!novel || !ed) return;
+
+    const editions = novel.editions || [];
     const grid = $('editionGrid');
+    const section = $('editionSection');
     grid.innerHTML = '';
-    for (const ed of state.manifest.editions) {
+
+    $('editionSectionHeading').textContent = editions.length > 1 ? '에디션 선택' : '수록 버전';
+    $('editionSummaryMeta').textContent = ed.status || '';
+    grid.classList.toggle('single-col', editions.length === 1);
+    grid.classList.toggle('two-col', editions.length === 2);
+
+    for (const item of editions) {
       const btn = document.createElement('button');
-      btn.className = `edition-card ${ed.id === state.activeEditionId ? 'active' : ''}`;
+      btn.className = `edition-card ${item.id === state.activeEditionId ? 'active' : ''}`;
       btn.innerHTML = `
-        <span class="ed-badge">${escapeHTML(ed.badge)}</span>
-        <div class="ed-name">${escapeHTML(ed.name)}</div>
-        <div class="ed-stats">${ed.episodeCount}화 · 약 ${(ed.totalChars / 10000).toFixed(1)}만 자</div>
+        <span class="ed-badge">${escapeHTML(item.badge)}</span>
+        <div class="ed-name">${escapeHTML(item.name)}</div>
+        <div class="ed-stats">${item.episodeCount}화 · 약 ${(item.totalChars / 10000).toFixed(1)}만 자</div>
       `;
-      btn.addEventListener('click', () => selectEdition(ed.id));
+      btn.addEventListener('click', () => selectEdition(item.id));
       grid.appendChild(btn);
     }
-    const active = state.manifest.editions.find((e) => e.id === state.activeEditionId);
-    $('activeEditionTagline').textContent = active.tagline;
-    $('editionSummaryMeta').textContent = active.status;
+    section.style.display = '';
   }
 
-  async function selectEdition(edId) {
-    state.activeEditionId = edId;
+  async function selectNovel(novelId, preferredEdId = null) {
+    const novel = getNovel(novelId);
+    if (!novel) return;
+    state.activeNovelId = novel.id;
+
+    if (preferredEdId && novel.editions.some((e) => e.id === preferredEdId)) {
+      state.activeEditionId = preferredEdId;
+    } else {
+      const last = state.lastReadByNovel[novel.id];
+      if (last && novel.editions.some((e) => e.id === last.edId)) {
+        state.activeEditionId = last.edId;
+      } else {
+        state.activeEditionId = novel.editions[0].id;
+      }
+    }
+
     state.selectedArc = 'all';
     state.searchQuery = '';
     $('epSearchInput').value = '';
+
+    history.replaceState(null, '', `#novel/${novel.id}`);
+    renderNovelShelf();
+    renderActiveNovelHero();
+    renderEditionGrid();
+    updateResumeButton();
+    await renderTocList();
+  }
+
+  async function selectEdition(edId) {
+    const { novel, ed } = findByEditionId(edId);
+    if (!novel || !ed) return;
+    state.activeNovelId = novel.id;
+    state.activeEditionId = ed.id;
+    state.selectedArc = 'all';
+    state.searchQuery = '';
+    $('epSearchInput').value = '';
+
+    history.replaceState(null, '', `#library/${ed.id}`);
+    renderNovelShelf();
+    renderActiveNovelHero();
     renderEditionGrid();
     updateResumeButton();
     await renderTocList();
@@ -414,6 +584,11 @@
     const edId = state.activeEditionId;
     const toc = await getToc(edId);
     const episodes = toc.episodes || [];
+    const firstEpNum = episodes[0]?.num ?? 1;
+    const lastEpNum = episodes[episodes.length - 1]?.num ?? firstEpNum;
+
+    $('sortOrderBtn').textContent = state.sortDesc ? '최신화부터 ↑' : `${firstEpNum}화부터 ↓`;
+
     const arcs = (toc.arcs || []).filter((a) => episodes.some((e) => e.num >= a.start && e.num <= a.end));
 
     // Render arc filter pills
@@ -428,7 +603,7 @@
       arcs.forEach((a, idx) => {
         const b = document.createElement('button');
         b.className = `arc-pill ${state.selectedArc === idx ? 'active' : ''}`;
-        b.textContent = `${a.start}~${Math.min(a.end, episodes[episodes.length - 1].num)}화`;
+        b.textContent = `${Math.max(a.start, firstEpNum)}~${Math.min(a.end, lastEpNum)}화`;
         b.onclick = () => { state.selectedArc = idx; renderTocList(); };
         arcPillsEl.appendChild(b);
       });
@@ -464,6 +639,8 @@
       return;
     }
 
+    const activeNovel = getActiveNovel();
+    const novelLast = state.lastReadByNovel[activeNovel.id] || state.lastRead;
     const frag = document.createDocumentFragment();
     let lastArcShown = null;
 
@@ -482,7 +659,7 @@
       const key = epKey(edId, ep.num);
       const isRead = Boolean(state.readMap[key]);
       const isStarred = Boolean(state.bookmarks[key]);
-      const isLast = state.lastRead && state.lastRead.edId === edId && state.lastRead.epNum === ep.num;
+      const isLast = novelLast && novelLast.edId === edId && novelLast.epNum === ep.num;
 
       const row = document.createElement('div');
       row.className = `ep-row ${isRead ? 'is-read' : ''} ${isLast ? 'is-last' : ''}`;
@@ -515,34 +692,61 @@
 
   /* ================= READER VIEW ================= */
   async function openReader(edId, epNum, restoreScroll = false) {
-    state.activeEditionId = edId;
-    const toc = await getToc(edId);
-    const total = toc.episodes.length;
-    const clampedNum = Math.max(1, Math.min(epNum, total));
-    const ep = await getEpisode(edId, clampedNum);
+    const { novel, ed: edMeta } = findByEditionId(edId);
+    if (!novel || !edMeta) return;
+
+    state.activeNovelId = novel.id;
+    state.activeEditionId = edMeta.id;
+
+    const toc = await getToc(edMeta.id);
+    const episodes = toc.episodes || [];
+    if (!episodes.length) {
+      showToast('수록된 회차가 없습니다.');
+      return;
+    }
+
+    // Clamp cleanly against actual episode numbers in this edition
+    let epIdx = episodes.findIndex((e) => e.num === epNum);
+    if (epIdx === -1) {
+      if (epNum < episodes[0].num) epIdx = 0;
+      else epIdx = episodes.length - 1;
+    }
+    const targetEntry = episodes[epIdx];
+    const clampedNum = targetEntry.num;
+    const ep = await getEpisode(edMeta.id, clampedNum);
     if (!ep) {
       showToast('회차를 찾을 수 없습니다.');
       return;
     }
 
-    state.currentEp = { edId, num: clampedNum, total, ep };
-    const key = epKey(edId, clampedNum);
+    state.currentEp = {
+      novelId: novel.id,
+      edId: edMeta.id,
+      num: clampedNum,
+      idx: epIdx,
+      prevNum: epIdx > 0 ? episodes[epIdx - 1].num : null,
+      nextNum: epIdx < episodes.length - 1 ? episodes[epIdx + 1].num : null,
+      ep,
+    };
+
+    const key = epKey(edMeta.id, clampedNum);
     state.readMap[key] = true;
     saveJSON(STORAGE_KEYS.readMap, state.readMap);
 
-    state.lastRead = { edId, epNum: clampedNum, updatedAt: Date.now() };
+    const rec = { novelId: novel.id, edId: edMeta.id, epNum: clampedNum, updatedAt: Date.now() };
+    state.lastRead = rec;
     saveJSON(STORAGE_KEYS.lastRead, state.lastRead);
+    state.lastReadByNovel[novel.id] = rec;
+    saveJSON(STORAGE_KEYS.lastReadByNovel, state.lastReadByNovel);
 
-    // Update URL hash for direct phone bookmarking!
-    const targetHash = `#${edId}/ep/${clampedNum}`;
+    const targetHash = `#${edMeta.id}/ep/${clampedNum}`;
     if (location.hash !== targetHash) {
       history.replaceState(null, '', targetHash);
     }
 
-    const edMeta = state.manifest.editions.find((e) => e.id === edId);
-    document.title = `${ep.title} · 회로를 갈아끼우는 천재 흑마법사`;
+    document.title = `${ep.title} · ${novel.title}`;
 
-    $('readerTopEdition').textContent = edMeta.shortName;
+    $('readerTopEdition').textContent = novel.editions.length > 1 ? `${novel.title} · ${edMeta.shortName}` : novel.title;
     $('readerTopTitle').textContent = ep.title;
     $('chapterEditionBadge').textContent = edMeta.name;
     $('chapterTag').textContent = ep.tag ? `[${ep.tag}]` : '';
@@ -551,20 +755,20 @@
     $('chapterStats').textContent = `공백 포함 ${ep.chars.toLocaleString()}자 · 예상 읽기 ${Math.max(2, Math.round(ep.chars / 550))}분`;
     $('chapterBody').innerHTML = renderNovelBody(ep.body);
 
-    const hasPrev = clampedNum > 1;
-    const hasNext = clampedNum < total;
+    const hasPrev = state.currentEp.prevNum !== null;
+    const hasNext = state.currentEp.nextNum !== null;
     $('prevEpBtn').disabled = !hasPrev;
     $('endPrevBtn').disabled = !hasPrev;
     $('nextEpBtn').disabled = !hasNext;
     $('endNextBtn').disabled = !hasNext;
 
     if (hasNext) {
-      const nextToc = toc.episodes.find((e) => e.num === clampedNum + 1);
+      const nextToc = episodes[epIdx + 1];
       $('endNextBtn').querySelector('.end-next-label').textContent = '다음 화 바로 읽기 →';
-      $('endNextSub').textContent = nextToc ? `${nextToc.title} · ${nextToc.subtitle}` : `제${clampedNum + 1}화`;
+      $('endNextSub').textContent = nextToc ? `${nextToc.title} · ${nextToc.subtitle}` : `제${state.currentEp.nextNum}화`;
     } else {
       $('endNextBtn').querySelector('.end-next-label').textContent = '수록된 마지막 회차입니다';
-      $('endNextSub').textContent = '다른 에디션이나 목차를 확인해 보세요';
+      $('endNextSub').textContent = '서재에서 다른 작품이나 에디션을 확인해 보세요';
     }
 
     updateReaderBookmarkUI();
@@ -573,7 +777,6 @@
     $('readerView').classList.add('active');
     setHudHidden(false);
 
-    // Scroll to saved percent or top
     requestAnimationFrame(() => {
       const savedPct = restoreScroll ? (state.progress[key] || 0) : 0;
       if (savedPct > 2 && savedPct < 98) {
@@ -588,10 +791,12 @@
 
   function showLibrary() {
     state.currentEp = null;
-    document.title = '회로를 갈아끼우는 천재 흑마법사 · 네크로-소켓';
-    history.replaceState(null, '', `#library/${state.activeEditionId}`);
+    const novel = getActiveNovel();
+    history.replaceState(null, '', `#novel/${novel.id}`);
     $('readerView').classList.remove('active');
     $('libraryView').classList.add('active');
+    renderNovelShelf();
+    renderActiveNovelHero();
     renderEditionGrid();
     updateResumeButton();
     updateBookmarkCounters();
@@ -652,12 +857,15 @@
     let html = '';
 
     if (state.lastRead) {
-      const ed = state.manifest.editions.find((e) => e.id === state.lastRead.edId);
+      const { novel, ed } = findByEditionId(state.lastRead.edId);
       const pct = state.progress[epKey(state.lastRead.edId, state.lastRead.epNum)] || 0;
+      const label = novel && novel.editions.length > 1
+        ? `${novel.title} (${ed?.shortName})`
+        : (novel?.title || state.lastRead.edId);
       html += `
         <button class="modal-ep-item current" data-jump-ed="${state.lastRead.edId}" data-jump-ep="${state.lastRead.epNum}" data-restore="1">
           <div>
-            <div style="font-weight:700;font-size:14.5px;">⏱ 최근 읽던 곳 · ${escapeHTML(ed?.shortName || state.lastRead.edId)} 제${state.lastRead.epNum}화</div>
+            <div style="font-weight:700;font-size:14.5px;">⏱ 최근 읽던 곳 · ${escapeHTML(label)} 제${state.lastRead.epNum}화</div>
             <div style="font-size:12px;color:var(--text-muted);margin-top:2px;">진행률 ${pct}% · 눌러서 바로 이어 읽기</div>
           </div>
           <span style="color:var(--crimson);font-weight:700;">→</span>
@@ -669,11 +877,14 @@
       html += '<div class="empty-box">저장한 책갈피가 아직 없습니다.<br />회차 옆 ☆ 버튼을 눌러 책갈피를 꽂아 보세요!</div>';
     } else {
       for (const b of items) {
-        const ed = state.manifest.editions.find((e) => e.id === b.edId);
+        const { novel, ed } = findByEditionId(b.edId);
+        const label = novel && novel.editions.length > 1
+          ? `${novel.title} · ${ed?.shortName}`
+          : (novel?.title || b.edId);
         html += `
           <button class="modal-ep-item" data-jump-ed="${b.edId}" data-jump-ep="${b.epNum}" data-restore="1">
             <div>
-              <div style="font-weight:700;font-size:14px;">★ ${escapeHTML(ed?.shortName || b.edId)} · 제${b.epNum}화</div>
+              <div style="font-weight:700;font-size:14px;">★ ${escapeHTML(label)} · 제${b.epNum}화</div>
               <div style="font-size:12px;color:var(--text-muted);margin-top:2px;">${escapeHTML(b.subtitle || '')}</div>
             </div>
             <span style="font-size:12px;color:var(--gold);">${state.progress[epKey(b.edId, b.epNum)] || b.pct || 0}%</span>
@@ -694,9 +905,10 @@
   async function renderQuickTocModal() {
     if (!state.currentEp) return;
     const { edId, num } = state.currentEp;
-    const ed = state.manifest.editions.find((e) => e.id === edId);
+    const { novel, ed } = findByEditionId(edId);
     const toc = await getToc(edId);
-    $('quickTocHeading').textContent = `${ed.shortName} · 회차 바로가기 (${toc.episodes.length}화)`;
+    const titlePrefix = novel.editions.length > 1 ? `${novel.title} (${ed.shortName})` : novel.title;
+    $('quickTocHeading').textContent = `${titlePrefix} · 회차 바로가기 (${toc.episodes.length}화)`;
 
     const container = $('quickTocList');
     container.innerHTML = toc.episodes
@@ -726,9 +938,10 @@
   }
 
   async function openRoadmapModal() {
-    const ed = state.manifest.editions.find((e) => e.id === state.activeEditionId);
-    const toc = await getToc(state.activeEditionId);
-    $('roadmapTitle').textContent = `${ed.shortName} · 세계관 & 100화 설계서`;
+    const novel = getActiveNovel();
+    const ed = getActiveEdition();
+    const toc = await getToc(ed.id);
+    $('roadmapTitle').textContent = `${novel.title} · 세계관 & 설계서`;
     $('roadmapContent').innerHTML = renderRoadmapMarkdown(toc.plotMarkdown);
     openModal('roadmapModal');
   }
@@ -744,18 +957,38 @@
   /* ================= ROUTING ================= */
   async function handleHashRoute() {
     const h = location.hash;
-    const epMatch = h.match(/^#([a-z0-9_]+)\/ep\/(\d+)$/i);
+
+    const epMatch = h.match(/^#([a-z0-9_-]+)\/ep\/(\d+)$/i);
     if (epMatch) {
       const [, edId, numStr] = epMatch;
-      if (state.manifest.editions.some((e) => e.id === edId)) {
+      const found = findByEditionId(edId);
+      if (found.ed && found.ed.id === edId) {
         await openReader(edId, Number(numStr), true);
         return;
       }
     }
-    const libMatch = h.match(/^#library\/([a-z0-9_]+)$/i);
-    if (libMatch && state.manifest.editions.some((e) => e.id === libMatch[1])) {
-      state.activeEditionId = libMatch[1];
+
+    const novelMatch = h.match(/^#novel\/([a-z0-9_-]+)$/i);
+    if (novelMatch && getNovels().some((n) => n.id === novelMatch[1])) {
+      const n = getNovel(novelMatch[1]);
+      state.activeNovelId = n.id;
+      state.activeEditionId = n.editions[0].id;
+    } else {
+      const libMatch = h.match(/^#library\/([a-z0-9_-]+)$/i);
+      if (libMatch) {
+        const found = findByEditionId(libMatch[1]);
+        if (found.ed && found.ed.id === libMatch[1]) {
+          state.activeNovelId = found.novel.id;
+          state.activeEditionId = found.ed.id;
+        }
+      }
     }
+
+    state.currentEp = null;
+    $('readerView').classList.remove('active');
+    $('libraryView').classList.add('active');
+    renderNovelShelf();
+    renderActiveNovelHero();
     renderEditionGrid();
     updateResumeButton();
     updateBookmarkCounters();
@@ -779,7 +1012,6 @@
 
     $('sortOrderBtn').addEventListener('click', () => {
       state.sortDesc = !state.sortDesc;
-      $('sortOrderBtn').textContent = state.sortDesc ? '최신화부터 ↑' : '1화부터 ↓';
       renderTocList();
     });
 
@@ -791,10 +1023,10 @@
     // Reader navigation
     $('backToLibraryBtn').addEventListener('click', showLibrary);
     $('endTocBtn').addEventListener('click', showLibrary);
-    $('prevEpBtn').addEventListener('click', () => state.currentEp && openReader(state.currentEp.edId, state.currentEp.num - 1, false));
-    $('endPrevBtn').addEventListener('click', () => state.currentEp && openReader(state.currentEp.edId, state.currentEp.num - 1, false));
-    $('nextEpBtn').addEventListener('click', () => state.currentEp && openReader(state.currentEp.edId, state.currentEp.num + 1, false));
-    $('endNextBtn').addEventListener('click', () => state.currentEp && openReader(state.currentEp.edId, state.currentEp.num + 1, false));
+    $('prevEpBtn').addEventListener('click', () => state.currentEp?.prevNum != null && openReader(state.currentEp.edId, state.currentEp.prevNum, false));
+    $('endPrevBtn').addEventListener('click', () => state.currentEp?.prevNum != null && openReader(state.currentEp.edId, state.currentEp.prevNum, false));
+    $('nextEpBtn').addEventListener('click', () => state.currentEp?.nextNum != null && openReader(state.currentEp.edId, state.currentEp.nextNum, false));
+    $('endNextBtn').addEventListener('click', () => state.currentEp?.nextNum != null && openReader(state.currentEp.edId, state.currentEp.nextNum, false));
 
     $('toggleBookmarkBtn').addEventListener('click', () => {
       if (!state.currentEp) return;
@@ -827,7 +1059,6 @@
     $('openSettingsBtn').addEventListener('click', () => openModal('settingsModal'));
     $('openSettingsFromBottomBtn').addEventListener('click', () => openModal('settingsModal'));
 
-    // Tap reading area to toggle HUD cleanly (ignore clicks on buttons/links/selections)
     $('readerCanvas').addEventListener('click', (e) => {
       if (e.target.closest('button, a, .chapter-end-nav')) return;
       if (window.getSelection && window.getSelection().toString().length > 0) return;
@@ -876,7 +1107,6 @@
       showToast('보기 설정을 기본값으로 초기화했습니다.');
     });
 
-    // Modal close handlers
     document.querySelectorAll('.close-btn').forEach((btn) => {
       btn.addEventListener('click', closeAllModals);
     });
@@ -886,20 +1116,18 @@
       });
     });
 
-    // Scroll progress
     window.addEventListener('scroll', updateScrollProgress, { passive: true });
 
-    // Keyboard shortcuts (desktop)
     window.addEventListener('keydown', (e) => {
       if (document.querySelector('.modal-backdrop.open')) {
         if (e.key === 'Escape') closeAllModals();
         return;
       }
       if (!state.currentEp) return;
-      if (e.key === 'ArrowLeft' && state.currentEp.num > 1) {
-        openReader(state.currentEp.edId, state.currentEp.num - 1, false);
-      } else if (e.key === 'ArrowRight' && state.currentEp.num < state.currentEp.total) {
-        openReader(state.currentEp.edId, state.currentEp.num + 1, false);
+      if (e.key === 'ArrowLeft' && state.currentEp.prevNum != null) {
+        openReader(state.currentEp.edId, state.currentEp.prevNum, false);
+      } else if (e.key === 'ArrowRight' && state.currentEp.nextNum != null) {
+        openReader(state.currentEp.edId, state.currentEp.nextNum, false);
       } else if (e.key === 'Escape') {
         showLibrary();
       }
