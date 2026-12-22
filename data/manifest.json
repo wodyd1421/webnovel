@@ -9,8 +9,8 @@
       "englishTitle": "NEMESIS · 09",
       "accent": "cyan",
       "cover": "./assets/cover-nemesis9.jpg",
-      "badge": "NEW · 1~100화 완결",
-      "shortMeta": "제1부 1~100화 · 44.6만 자",
+      "badge": "NEW · 1~200화 (2부 완결)",
+      "shortMeta": "제1~2부 1~200화 · 85.2만 자",
       "tags": [
         {
           "text": "탑등반 · SF 군단",
@@ -25,18 +25,18 @@
           "cls": ""
         }
       ],
-      "searchPlaceholder": "회차 번호나 키워드 검색 (예: 1, 아르겔라이어, 카르나스, 밀러)",
+      "searchPlaceholder": "회차 번호나 키워드 검색 (예: 101, 아스트라, 이리스, 오리온, 아르카디아)",
       "editions": [
         {
           "id": "nemesis9",
-          "name": "제1부 완결 (1~100화)",
+          "name": "제1~2부 완결 (1~200화)",
           "shortName": "네메시스-9",
-          "badge": "1~100화 전체 수록",
-          "tagline": "EX급 아공간 초월 도시 · 영웅/전설 기체 가챠 · 백진성 생중계 · 남미 카르멘 결전까지 100화 정주행",
-          "status": "제1부 1~100화 완결 (100편)",
-          "episodeCount": 100,
+          "badge": "1~200화 전체 수록",
+          "tagline": "EX급 아공간 초월 도시 · 51층 이계 우주전 · 자매기 2/3/5호기 탈환 · 0.01% 신화 기체 아르카디아 · 90층 제1사도 격파까지 200화 대장정",
+          "status": "제1~2부 1~200화 완결 (200편)",
+          "episodeCount": 200,
           "startEpisode": 1,
-          "totalChars": 446167,
+          "totalChars": 851799,
           "chunkSize": 10
         }
       ]
