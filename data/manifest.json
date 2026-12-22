@@ -48,8 +48,8 @@
       "englishTitle": "NECRO · SOCKET",
       "accent": "crimson",
       "cover": "./assets/cover.jpg",
-      "badge": "3개 에디션 · 100화",
-      "shortMeta": "v10 / v8 / v6 수록",
+      "badge": "v10 100화 완결!",
+      "shortMeta": "v10(100화) · v8(50화) · v6(100화)",
       "tags": [
         {
           "text": "다크 판타지",
@@ -70,12 +70,12 @@
           "id": "v10",
           "name": "v10 · 0서클 폐인 슬로우번",
           "shortName": "v10 0서클",
-          "badge": "최신 · 50화까지 0서클",
+          "badge": "최신 · 1부 100화 완결",
           "tagline": "심장 뜯긴 0서클 폐인의 50화 처절한 생존기 → 50화 1서클 첫 각성 · 91화 2서클 돌파",
-          "status": "연재중 (1~3화 + 100화 설계서)",
-          "episodeCount": 3,
+          "status": "1부 100화 완결 (57.3만 자)",
+          "episodeCount": 100,
           "startEpisode": 1,
-          "totalChars": 14474,
+          "totalChars": 573210,
           "chunkSize": 10
         },
         {
