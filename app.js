@@ -152,8 +152,11 @@
   }
 
   /* ================= DATA FETCHING ================= */
+  const CACHE_BUST = Date.now();
+  const FETCH_OPTS = { cache: 'no-store' };
+
   async function fetchManifest() {
-    const res = await fetch('./data/manifest.json');
+    const res = await fetch(`./data/manifest.json?v=${CACHE_BUST}`, FETCH_OPTS);
     const raw = await res.json();
     // Backward-compatible wrapper if legacy flat editions format ever appears
     if (!raw.novels && raw.editions) {
@@ -182,7 +185,7 @@
 
   async function getToc(edId) {
     if (!state.tocCache[edId]) {
-      const res = await fetch(`./data/${edId}/toc.json`);
+      const res = await fetch(`./data/${edId}/toc.json?v=${CACHE_BUST}`, FETCH_OPTS);
       state.tocCache[edId] = await res.json();
     }
     return state.tocCache[edId];
@@ -199,7 +202,7 @@
 
     if (!state.chunkCache[key]) {
       const padded = String(chunkIdx).padStart(2, '0');
-      const res = await fetch(`./data/${edId}/chunk_${padded}.json`);
+      const res = await fetch(`./data/${edId}/chunk_${padded}.json?v=${CACHE_BUST}`, FETCH_OPTS);
       state.chunkCache[key] = await res.json();
     }
 
@@ -209,7 +212,7 @@
     if (nextEntry && nextEntry.chunk && nextEntry.chunk !== chunkIdx) {
       const nextKey = `${edId}:${nextEntry.chunk}`;
       if (!state.chunkCache[nextKey]) {
-        fetch(`./data/${edId}/chunk_${String(nextEntry.chunk).padStart(2, '0')}.json`)
+        fetch(`./data/${edId}/chunk_${String(nextEntry.chunk).padStart(2, '0')}.json?v=${CACHE_BUST}`, FETCH_OPTS)
           .then((r) => (r.ok ? r.json() : null))
           .then((d) => { if (d) state.chunkCache[nextKey] = d; })
           .catch(() => {});
