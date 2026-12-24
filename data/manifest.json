@@ -9,7 +9,7 @@
       "englishTitle": "TOWER · OF · QI",
       "accent": "crimson",
       "cover": "./assets/cover-polite-ripper.jpg",
-      "badge": "200화 · 웹툰 1~5화",
+      "badge": "200화 · 웹툰 17컷",
       "shortMeta": "1~2부 1~200화 · 86.6만 자",
       "tags": [
         {
@@ -41,17 +41,20 @@
         },
         {
           "id": "polite-ripper-webtoon",
-          "name": "🎨 풀컬러 웹툰 (파일럿 1~5화)",
-          "shortName": "웹툰 (1~5화)",
-          "badge": "WEBTOON · 35컷",
+          "name": "🎨 풀컬러 웹툰 (무삭제 · 1화)",
+          "shortName": "웹툰 (17컷 무삭제)",
+          "badge": "WEBTOON · 17컷 무삭제",
           "mode": "webtoon",
-          "status": "파일럿 1~5화 풀컬러 35컷 공개 · 캐릭터 시트 수록",
-          "tagline": "한국 정통 다크 헌터물 풀컬러 + 러브크래프트 외신 공포 세로 스크롤 웹툰 (1~5화 파일럿)",
+          "status": "원작 1화 무삭제판 1화 공개 (17컷) · 캐릭터 시트 수록",
+          "tagline": "원작 소설 1화(6,856자)를 생략 없이 웹툰 3화(50컷)로 각색한 풀컬러 무삭제 세로 스크롤 웹툰",
           "startEpisode": 1,
-          "episodeCount": 5,
+          "episodeCount": 1,
           "totalChars": 0,
-          "totalPanels": 35,
+          "totalPanels": 17,
           "chunkSize": 10,
+          "novelToWebtoon": {
+            "1": 1
+          },
           "sheets": [
             {
               "img": "./assets/webtoon/polite-ripper/sheets/sheet_dohyeon_mugi.webp",

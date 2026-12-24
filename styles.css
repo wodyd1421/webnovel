@@ -1429,9 +1429,53 @@ input[type="range"] {
 .wt-strip {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 10px;
   width: 100%;
   background: #040509;
+}
+
+/* Vertical Scroll Gutter Beats Between Panels (True Korean Webtoon Pacing) */
+.wt-gutter-beat {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  word-break: keep-all;
+  font-family: 'Noto Sans KR', sans-serif;
+}
+.wt-beat-silence {
+  min-height: 110px;
+  padding: 28px 24px;
+  background: linear-gradient(180deg, #040509 0%, #090c14 50%, #040509 100%);
+  color: #e2e8f0;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+.wt-beat-blackout {
+  min-height: 150px;
+  padding: 36px 26px;
+  background: radial-gradient(circle at center, rgba(127, 29, 29, 0.22) 0%, #020305 70%);
+  border-top: 1px solid rgba(234, 179, 8, 0.28);
+  border-bottom: 1px solid rgba(220, 38, 38, 0.35);
+  color: #fef08a;
+  font-family: 'Noto Serif KR', Georgia, serif;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.75;
+  text-shadow: 0 0 18px rgba(202, 138, 4, 0.45);
+}
+.wt-beat-cliffhanger {
+  padding: 22px 20px;
+  margin-top: 8px;
+  background: linear-gradient(90deg, transparent, rgba(239, 68, 68, 0.14), transparent);
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  color: #cbd5e1;
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
 }
 
 .wt-panel {

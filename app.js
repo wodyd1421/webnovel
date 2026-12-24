@@ -137,7 +137,7 @@
         const effectAttr = panel.effect && panel.effect !== 'none' ? ` data-effect="${escapeHTML(panel.effect)}"` : '';
         const loadingAttr = idx < 2 ? 'eager' : 'lazy';
         const imgSrc = `${panel.img}?v=${CACHE_BUST}`;
-        return `
+        let block = `
           <figure class="wt-panel"${effectAttr}>
             <span class="wt-panel-num">${idx + 1} / ${panels.length}</span>
             <img class="wt-panel-img" src="${escapeHTML(imgSrc)}" alt="${escapeHTML(panel.scene || `컷 ${idx + 1}`)}" loading="${loadingAttr}" decoding="async" />
@@ -148,6 +148,11 @@
             </div>
           </figure>
         `;
+        for (const beat of panel.afterBeats || []) {
+          const bType = beat.type || 'silence';
+          block += `<div class="wt-gutter-beat wt-beat-${escapeHTML(bType)}">${escapeHTML(beat.text || '')}</div>`;
+        }
+        return block;
       })
       .join('\n');
     return `<div class="wt-strip">${html}</div>`;
@@ -837,14 +842,28 @@
       $('chapterBody').innerHTML = renderNovelBody(ep.body);
     }
 
-    // Format switch button (Novel <-> Webtoon for the same episode!)
+    // Format switch button (Novel <-> Webtoon mapping via novelEp!)
     const switchBtn = $('switchFormatBtn');
     if (switchBtn) {
       const altEd = (novel.editions || []).find((e) => e.id !== edMeta.id && Boolean(e.mode === 'webtoon') !== isWebtoon);
-      if (altEd && clampedNum >= (altEd.startEpisode || 1) && clampedNum <= (altEd.startEpisode || 1) + altEd.episodeCount - 1) {
-        switchBtn.style.display = '';
-        switchBtn.textContent = isWebtoon ? '📖 소설' : '🎨 웹툰';
-        switchBtn.onclick = () => openReader(altEd.id, clampedNum, false);
+      if (altEd) {
+        if (isWebtoon) {
+          const targetNovelEp = ep.novelEp || clampedNum;
+          switchBtn.style.display = '';
+          switchBtn.textContent = `📖 원작 ${targetNovelEp}화`;
+          switchBtn.onclick = () => openReader(altEd.id, targetNovelEp, false);
+        } else {
+          const wtMap = altEd.novelToWebtoon || { '1': 1 };
+          const targetWtEp = wtMap[String(clampedNum)];
+          if (targetWtEp) {
+            switchBtn.style.display = '';
+            switchBtn.textContent = `🎨 웹툰 ${targetWtEp}화`;
+            switchBtn.onclick = () => openReader(altEd.id, targetWtEp, false);
+          } else {
+            switchBtn.style.display = 'none';
+            switchBtn.onclick = null;
+          }
+        }
       } else {
         switchBtn.style.display = 'none';
         switchBtn.onclick = null;
