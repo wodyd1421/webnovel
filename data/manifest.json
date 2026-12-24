@@ -9,8 +9,8 @@
       "englishTitle": "TOWER · OF · QI",
       "accent": "crimson",
       "cover": "./assets/cover-polite-ripper.jpg",
-      "badge": "NEW · 제1부 완결 (1~100화)",
-      "shortMeta": "1부 1~100화 · 41.2만 자",
+      "badge": "NEW · 제2부 연재중 (1~110화)",
+      "shortMeta": "1~2부 1~110화 · 45.3만 자",
       "tags": [
         {
           "text": "왕도 퓨전 · 내공×마법",
@@ -25,18 +25,18 @@
           "cls": ""
         }
       ],
-      "searchPlaceholder": "회차 번호나 키워드 검색 (예: 1, 묵이, 세레나, 백야, 로건, 미아)",
+      "searchPlaceholder": "회차 번호나 키워드 검색 (예: 1, 101, 묵이, 백야, 화경, 초절정)",
       "editions": [
         {
           "id": "polite-ripper",
-          "name": "제1부 아카데미·탑 1~10층 (1~100화)",
-          "shortName": "1부 연재본",
-          "badge": "1~100화 완결",
+          "name": "제1~2부 아카데미·이세계 원정 (1~110화)",
+          "shortName": "1~2부 연재본",
+          "badge": "1~110화 연재중",
           "tagline": "교내 양아치·시비·로맨스 0%! 진짜 명문 아카데미에서 내공×마법과 묵이·백야 클랜 동료들과 함께 탑을 정복하고, 진짜 악당들을 19금 실전으로 격파하는 1,000화 정통 판타지!",
-          "status": "제1부 1~100화 완결 (100편 · 41.2만 자)",
-          "episodeCount": 100,
+          "status": "제1~2부 1~110화 연재중 (110편 · 45.3만 자)",
+          "episodeCount": 110,
           "startEpisode": 1,
-          "totalChars": 411607,
+          "totalChars": 453082,
           "chunkSize": 10
         }
       ]
