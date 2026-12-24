@@ -998,6 +998,47 @@
     await renderTocList();
   }
 
+  function markAllUnread() {
+    const novel = getActiveNovel();
+    const edId = state.activeEditionId;
+    if (!novel || !edId) return;
+
+    const prefix = `${edId}:`;
+    const readKeys = Object.keys(state.readMap).filter((k) => k.startsWith(prefix) && state.readMap[k]);
+    const progKeys = Object.keys(state.progress).filter((k) => k.startsWith(prefix));
+    const hasNovelLast = state.lastReadByNovel[novel.id]?.edId === edId;
+    const hasGlobalLast = state.lastRead?.edId === edId;
+
+    if (!readKeys.length && !progKeys.length && !hasNovelLast && !hasGlobalLast) {
+      showToast('이미 모든 회차가 안읽음 상태입니다.');
+      return;
+    }
+
+    const labelCount = readKeys.length > 0 ? `${readKeys.length}화` : '모든 회차';
+    const ok = window.confirm(`${novel.title}의 읽음 표시(${labelCount})를 전부 안읽음으로 바꿀까요?\n(책갈피는 그대로 유지됩니다.)`);
+    if (!ok) return;
+
+    for (const k of readKeys) delete state.readMap[k];
+    for (const k of progKeys) delete state.progress[k];
+    if (hasNovelLast) delete state.lastReadByNovel[novel.id];
+
+    if (hasGlobalLast) {
+      const remaining = Object.values(state.lastReadByNovel)
+        .filter((r) => r && r.edId !== edId)
+        .sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+      state.lastRead = remaining[0] || null;
+    }
+
+    saveJSON(STORAGE_KEYS.readMap, state.readMap);
+    saveJSON(STORAGE_KEYS.progress, state.progress);
+    saveJSON(STORAGE_KEYS.lastReadByNovel, state.lastReadByNovel);
+    saveJSON(STORAGE_KEYS.lastRead, state.lastRead);
+
+    updateResumeButton();
+    renderTocList();
+    showToast('모든 회차를 안읽음 표시로 변경했습니다.');
+  }
+
   /* ================= EVENTS ================= */
   function bindEvents() {
     $('openRoadmapBtn').addEventListener('click', openRoadmapModal);
@@ -1006,6 +1047,8 @@
       renderBookmarksModal();
       openModal('bookmarksModal');
     });
+
+    $('markAllUnreadBtn').addEventListener('click', markAllUnread);
 
     $('filterBookmarkBtn').addEventListener('click', () => {
       state.onlyBookmarked = !state.onlyBookmarked;

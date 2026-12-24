@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;600;700;800&family=Noto+Serif+KR:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./styles.css?v=20261225" />
 </head>
 <body>
   <!-- ================= LIBRARY / HOME VIEW ================= -->
@@ -89,6 +89,7 @@
             <span class="ep-total-pill" id="tocCountPill">0화</span>
           </div>
           <div class="toc-controls">
+            <button class="chip-btn" id="markAllUnreadBtn" title="이 작품의 읽음 표시를 전부 안읽음으로 초기화">전부 안읽음</button>
             <button class="chip-btn" id="filterBookmarkBtn" title="책갈피한 회차만 보기">★ 책갈피</button>
             <button class="chip-btn" id="sortOrderBtn" title="정렬 순서 전환">첫 화부터 ↓</button>
           </div>
@@ -307,6 +308,6 @@
   <!-- Toast -->
   <div class="toast" id="toast"></div>
 
-  <script src="./app.js?v=20261224"></script>
+  <script src="./app.js?v=20261225"></script>
 </body>
 </html>
