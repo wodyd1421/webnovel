@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;600;700;800&family=Noto+Serif+KR:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=20261225" />
+  <link rel="stylesheet" href="./styles.css?v=20261225wt" />
 </head>
 <body>
   <!-- ================= LIBRARY / HOME VIEW ================= -->
@@ -89,6 +89,7 @@
             <span class="ep-total-pill" id="tocCountPill">0화</span>
           </div>
           <div class="toc-controls">
+            <button class="chip-btn" id="openSheetsBtn" style="display:none;" title="캐릭터·외신 디자인 시트 보기">🎨 캐릭터 시트</button>
             <button class="chip-btn" id="markAllUnreadBtn" title="이 작품의 읽음 표시를 전부 안읽음으로 초기화">전부 안읽음</button>
             <button class="chip-btn" id="filterBookmarkBtn" title="책갈피한 회차만 보기">★ 책갈피</button>
             <button class="chip-btn" id="sortOrderBtn" title="정렬 순서 전환">첫 화부터 ↓</button>
@@ -130,6 +131,7 @@
         <div class="topbar-title" id="readerTopTitle">제1화</div>
       </div>
       <div class="reader-topbar-right">
+        <button class="hud-btn format-switch-btn" id="switchFormatBtn" style="display:none;" title="소설/웹툰 모드 전환">🎨 웹툰</button>
         <button class="hud-btn icon-only" id="toggleBookmarkBtn" aria-label="책갈피 저장" title="책갈피">☆</button>
         <button class="hud-btn icon-only" id="openSettingsBtn" aria-label="보기 설정" title="글꼴 및 테마 설정">Aa</button>
       </div>
@@ -305,9 +307,21 @@
     </div>
   </div>
 
+  <!-- ================= CHARACTER SHEETS MODAL ================= -->
+  <div class="modal-backdrop" id="sheetsModal">
+    <div class="bottom-sheet tall-sheet" role="dialog" aria-label="캐릭터 및 외신 디자인 시트">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <h3 id="sheetsModalTitle">🎨 캐릭터 · 외신 디자인 시트</h3>
+        <button class="close-btn" data-close="sheetsModal">✕</button>
+      </div>
+      <div class="sheet-scroll sheets-gallery" id="sheetsGallery"></div>
+    </div>
+  </div>
+
   <!-- Toast -->
   <div class="toast" id="toast"></div>
 
-  <script src="./app.js?v=20261225"></script>
+  <script src="./app.js?v=20261225wt"></script>
 </body>
 </html>

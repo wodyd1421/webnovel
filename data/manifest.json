@@ -9,7 +9,7 @@
       "englishTitle": "TOWER · OF · QI",
       "accent": "crimson",
       "cover": "./assets/cover-polite-ripper.jpg",
-      "badge": "NEW · 제1~2부 완결 (1~200화)",
+      "badge": "200화 · 웹툰 1~5화",
       "shortMeta": "1~2부 1~200화 · 86.6만 자",
       "tags": [
         {
@@ -38,6 +38,37 @@
           "startEpisode": 1,
           "totalChars": 866288,
           "chunkSize": 10
+        },
+        {
+          "id": "polite-ripper-webtoon",
+          "name": "🎨 풀컬러 웹툰 (파일럿 1~5화)",
+          "shortName": "웹툰 (1~5화)",
+          "badge": "WEBTOON · 35컷",
+          "mode": "webtoon",
+          "status": "파일럿 1~5화 풀컬러 35컷 공개 · 캐릭터 시트 수록",
+          "tagline": "한국 정통 다크 헌터물 풀컬러 + 러브크래프트 외신 공포 세로 스크롤 웹툰 (1~5화 파일럿)",
+          "startEpisode": 1,
+          "episodeCount": 5,
+          "totalChars": 0,
+          "totalPanels": 35,
+          "chunkSize": 10,
+          "sheets": [
+            {
+              "img": "./assets/webtoon/polite-ripper/sheets/sheet_dohyeon_mugi.webp",
+              "title": "한도현 & 묵이",
+              "desc": "주인공 한도현(19세 · 흑철검 · 내공)과 영혼 파트너 먹빛 고양이 묵이"
+            },
+            {
+              "img": "./assets/webtoon/polite-ripper/sheets/sheet_serena_kairen_vern.webp",
+              "title": "세레나 · 카이렌 · 베른 교관",
+              "desc": "입학 수석 얼음 검사 세레나, 평생 라이벌 뇌전 검사 카이렌, 7성 실기 교관 베른"
+            },
+            {
+              "img": "./assets/webtoon/polite-ripper/sheets/sheet_outer_gods.webp",
+              "title": "바깥 우주의 외신 3종",
+              "desc": "기어오는 혼돈 니알라토텝 · 황색의 왕 하스터(황색 표식) · 숲의 검은 염소 슈브 니구라스"
+            }
+          ]
         }
       ]
     },

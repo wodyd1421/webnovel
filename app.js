@@ -96,6 +96,63 @@
     return n >= 1000 ? `${(n / 1000).toFixed(1)}천자` : `${n}자`;
   }
 
+  function renderWebtoonBody(panels) {
+    if (!Array.isArray(panels) || !panels.length) {
+      return '<div class="empty-box">등록된 웹툰 컷이 없습니다.</div>';
+    }
+    const html = panels
+      .map((panel, idx) => {
+        const bands = { top: [], mid: [], bottom: [] };
+        for (const ov of panel.overlays || []) {
+          const pos = ov.pos || 'bottom';
+          let band = 'bottom';
+          if (pos.startsWith('top')) band = 'top';
+          else if (pos.startsWith('mid')) band = 'mid';
+
+          let align = 'wt-align-center';
+          if (pos.endsWith('left')) align = 'wt-align-left';
+          else if (pos.endsWith('right')) align = 'wt-align-right';
+
+          let inner = '';
+          if (ov.type === 'narration') {
+            inner = `<div class="wt-item wt-narration ${align}">${escapeHTML(ov.text)}</div>`;
+          } else if (ov.type === 'speech') {
+            const spk = ov.speaker ? `<span class="wt-speaker-tag">${escapeHTML(ov.speaker)}</span><br/>` : '';
+            inner = `<div class="wt-item wt-speech ${align}">${spk}${escapeHTML(ov.text)}</div>`;
+          } else if (ov.type === 'thought') {
+            inner = `<div class="wt-item wt-thought ${align}">${escapeHTML(ov.text)}</div>`;
+          } else if (ov.type === 'mugi') {
+            inner = `<div class="wt-item wt-mugi ${align}">${escapeHTML(ov.text)}</div>`;
+          } else if (ov.type === 'system') {
+            inner = `<div class="wt-item wt-system ${align}">${escapeHTML(ov.text)}</div>`;
+          } else if (ov.type === 'outergod') {
+            inner = `<div class="wt-item wt-outergod ${align}">${escapeHTML(ov.text)}</div>`;
+          } else if (ov.type === 'sfx') {
+            const sfxCls = ov.style ? `sfx-${escapeHTML(ov.style)}` : '';
+            inner = `<div class="wt-item wt-sfx ${sfxCls} ${align}">${escapeHTML(ov.text)}</div>`;
+          }
+          if (inner) bands[band].push(inner);
+        }
+
+        const effectAttr = panel.effect && panel.effect !== 'none' ? ` data-effect="${escapeHTML(panel.effect)}"` : '';
+        const loadingAttr = idx < 2 ? 'eager' : 'lazy';
+        const imgSrc = `${panel.img}?v=${CACHE_BUST}`;
+        return `
+          <figure class="wt-panel"${effectAttr}>
+            <span class="wt-panel-num">${idx + 1} / ${panels.length}</span>
+            <img class="wt-panel-img" src="${escapeHTML(imgSrc)}" alt="${escapeHTML(panel.scene || `컷 ${idx + 1}`)}" loading="${loadingAttr}" decoding="async" />
+            <div class="wt-overlay-layer">
+              <div class="wt-band wt-band-top">${bands.top.join('')}</div>
+              <div class="wt-band wt-band-mid">${bands.mid.join('')}</div>
+              <div class="wt-band wt-band-bottom">${bands.bottom.join('')}</div>
+            </div>
+          </figure>
+        `;
+      })
+      .join('\n');
+    return `<div class="wt-strip">${html}</div>`;
+  }
+
   function epKey(edId, epNum) {
     return `${edId}:${epNum}`;
   }
@@ -523,10 +580,13 @@
     for (const item of editions) {
       const btn = document.createElement('button');
       btn.className = `edition-card ${item.id === state.activeEditionId ? 'active' : ''}`;
+      const statsLabel = item.mode === 'webtoon'
+        ? `${item.episodeCount}화 · 풀컬러 ${item.totalPanels || 0}컷`
+        : `${item.episodeCount}화 · 약 ${(item.totalChars / 10000).toFixed(1)}만 자`;
       btn.innerHTML = `
         <span class="ed-badge">${escapeHTML(item.badge)}</span>
         <div class="ed-name">${escapeHTML(item.name)}</div>
-        <div class="ed-stats">${item.episodeCount}화 · 약 ${(item.totalChars / 10000).toFixed(1)}만 자</div>
+        <div class="ed-stats">${statsLabel}</div>
       `;
       btn.addEventListener('click', () => selectEdition(item.id));
       grid.appendChild(btn);
@@ -585,6 +645,15 @@
     listEl.innerHTML = '<div class="loading-box">회차 목록을 불러오는 중입니다…</div>';
 
     const edId = state.activeEditionId;
+    const activeEd = getActiveEdition();
+    const isWebtoonEd = activeEd?.mode === 'webtoon';
+    const sheetsEd = activeEd?.sheets?.length
+      ? activeEd
+      : (getActiveNovel()?.editions || []).find((e) => e.sheets?.length);
+    const sheetsBtn = $('openSheetsBtn');
+    if (sheetsBtn) {
+      sheetsBtn.style.display = sheetsEd ? '' : 'none';
+    }
     const toc = await getToc(edId);
     const episodes = toc.episodes || [];
     const firstEpNum = episodes[0]?.num ?? 1;
@@ -675,7 +744,7 @@
           </div>
           <div class="ep-sub">${escapeHTML(ep.subtitle || '')}</div>
         </button>
-        <span class="ep-chars">${formatChars(ep.chars)}</span>
+        <span class="ep-chars">${isWebtoonEd ? `${ep.panelCount || 0}컷` : formatChars(ep.chars)}</span>
         <button class="ep-star-btn ${isStarred ? 'starred' : ''}" aria-label="책갈피 토글">${isStarred ? '★' : '☆'}</button>
       `;
 
@@ -749,14 +818,38 @@
 
     document.title = `${ep.title} · ${novel.title}`;
 
+    const isWebtoon = edMeta.mode === 'webtoon';
+    $('readerView').classList.toggle('is-webtoon', isWebtoon);
+
     $('readerTopEdition').textContent = novel.editions.length > 1 ? `${novel.title} · ${edMeta.shortName}` : novel.title;
     $('readerTopTitle').textContent = ep.title;
     $('chapterEditionBadge').textContent = edMeta.name;
     $('chapterTag').textContent = ep.tag ? `[${ep.tag}]` : '';
     $('chapterTitle').textContent = ep.title;
     $('chapterSubtitle').textContent = ep.subtitle && ep.subtitle !== ep.tag ? ep.subtitle : '';
-    $('chapterStats').textContent = `공백 포함 ${ep.chars.toLocaleString()}자 · 예상 읽기 ${Math.max(2, Math.round(ep.chars / 550))}분`;
-    $('chapterBody').innerHTML = renderNovelBody(ep.body);
+
+    if (isWebtoon) {
+      const pCount = (ep.panels || []).length;
+      $('chapterStats').textContent = `풀컬러 세로 스크롤 웹툰 · 총 ${pCount}컷`;
+      $('chapterBody').innerHTML = renderWebtoonBody(ep.panels);
+    } else {
+      $('chapterStats').textContent = `공백 포함 ${ep.chars.toLocaleString()}자 · 예상 읽기 ${Math.max(2, Math.round(ep.chars / 550))}분`;
+      $('chapterBody').innerHTML = renderNovelBody(ep.body);
+    }
+
+    // Format switch button (Novel <-> Webtoon for the same episode!)
+    const switchBtn = $('switchFormatBtn');
+    if (switchBtn) {
+      const altEd = (novel.editions || []).find((e) => e.id !== edMeta.id && Boolean(e.mode === 'webtoon') !== isWebtoon);
+      if (altEd && clampedNum >= (altEd.startEpisode || 1) && clampedNum <= (altEd.startEpisode || 1) + altEd.episodeCount - 1) {
+        switchBtn.style.display = '';
+        switchBtn.textContent = isWebtoon ? '📖 소설' : '🎨 웹툰';
+        switchBtn.onclick = () => openReader(altEd.id, clampedNum, false);
+      } else {
+        switchBtn.style.display = 'none';
+        switchBtn.onclick = null;
+      }
+    }
 
     const hasPrev = state.currentEp.prevNum !== null;
     const hasNext = state.currentEp.nextNum !== null;
@@ -940,6 +1033,30 @@
     if (activeRow) activeRow.scrollIntoView({ block: 'center' });
   }
 
+  function openSheetsModal() {
+    const activeEd = getActiveEdition();
+    const sheetsEd = activeEd?.sheets?.length
+      ? activeEd
+      : (getActiveNovel()?.editions || []).find((e) => e.sheets?.length);
+    const sheets = sheetsEd?.sheets || [];
+    if (!sheets.length) return;
+    $('sheetsModalTitle').textContent = `${getActiveNovel().title} · 캐릭터 & 외신 디자인 시트`;
+    $('sheetsGallery').innerHTML = sheets
+      .map(
+        (s) => `
+          <div class="sheet-card">
+            <img src="${escapeHTML(s.img)}?v=${CACHE_BUST}" alt="${escapeHTML(s.title)}" loading="lazy" />
+            <div class="sheet-card-caption">
+              <div class="sheet-card-title">${escapeHTML(s.title)}</div>
+              <div class="sheet-card-desc">${escapeHTML(s.desc || '')}</div>
+            </div>
+          </div>
+        `
+      )
+      .join('');
+    openModal('sheetsModal');
+  }
+
   async function openRoadmapModal() {
     const novel = getActiveNovel();
     const ed = getActiveEdition();
@@ -1048,6 +1165,7 @@
       openModal('bookmarksModal');
     });
 
+    $('openSheetsBtn')?.addEventListener('click', openSheetsModal);
     $('markAllUnreadBtn').addEventListener('click', markAllUnread);
 
     $('filterBookmarkBtn').addEventListener('click', () => {
