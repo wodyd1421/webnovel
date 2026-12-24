@@ -3,6 +3,45 @@
   "siteBrand": "MY NOVEL ARCHIVE",
   "novels": [
     {
+      "id": "footnote-hunter",
+      "title": "상태창의 각주를 읽는 헌터",
+      "titleHtml": "상태창의 각주를<br /><span>읽는 헌터</span>",
+      "englishTitle": "FOOTNOTE · HUNTER",
+      "accent": "cyan",
+      "cover": "./assets/cover-footnote-hunter.jpg",
+      "badge": "NEW · 1~100화 (1부 완결!)",
+      "shortMeta": "1인칭 도파민판 1~100화 · 40.7만 자",
+      "tags": [
+        {
+          "text": "전략 0% · 쉬운 1인칭",
+          "cls": "tag-cyan"
+        },
+        {
+          "text": "코어 파밍 · 경매 돈벼락",
+          "cls": "tag-crimson"
+        },
+        {
+          "text": "생중계 드립 · 서연화 썸",
+          "cls": ""
+        }
+      ],
+      "searchPlaceholder": "회차 번호나 키워드 검색 (예: 1, 3억, 경매, 서연화, 백시우, 보물섬)",
+      "editions": [
+        {
+          "id": "footnote-hunter",
+          "name": "1인칭 초경쾌 도파민판 (1~100화)",
+          "shortName": "1인칭 도파민판",
+          "badge": "전략 0% · 1~100화 완결!",
+          "tagline": "전략 0% · 쉬운 1인칭 · 상태창 밑 작은 글씨로 3억에서 5,200억까지 코어 파밍·경매 돈벼락·생중계 드립·서연화 썸으로 달리는 100화 정주행!",
+          "status": "제1부 1~100화 수록 (100편 · 40.7만 자)",
+          "episodeCount": 100,
+          "startEpisode": 1,
+          "totalChars": 406937,
+          "chunkSize": 10
+        }
+      ]
+    },
+    {
       "id": "polite-ripper",
       "title": "예의 바른 신입생은 선 넘으면 찢는다",
       "titleHtml": "예의 바른 신입생은<br /><span>선 넘으면 찢는다</span>",
@@ -37,45 +76,6 @@
           "episodeCount": 20,
           "startEpisode": 1,
           "totalChars": 85548,
-          "chunkSize": 10
-        }
-      ]
-    },
-    {
-      "id": "footnote-hunter",
-      "title": "상태창의 각주를 읽는 헌터",
-      "titleHtml": "상태창의 각주를<br /><span>읽는 헌터</span>",
-      "englishTitle": "FOOTNOTE · HUNTER",
-      "accent": "cyan",
-      "cover": "./assets/cover-footnote-hunter.jpg",
-      "badge": "NEW · 1인칭 도파민판 (1~90화)",
-      "shortMeta": "1인칭 도파민판 1~90화 · 36.7만 자",
-      "tags": [
-        {
-          "text": "전략 0% · 쉬운 1인칭",
-          "cls": "tag-cyan"
-        },
-        {
-          "text": "코어 파밍 · 경매 돈벼락",
-          "cls": "tag-crimson"
-        },
-        {
-          "text": "생중계 드립 · 서연화 썸",
-          "cls": ""
-        }
-      ],
-      "searchPlaceholder": "회차 번호나 키워드 검색 (예: 1, 3억, 경매, 서연화, 백시우, 보물섬)",
-      "editions": [
-        {
-          "id": "footnote-hunter",
-          "name": "1인칭 초경쾌 도파민판 (1~90화)",
-          "shortName": "1인칭 도파민판",
-          "badge": "전략 0% · 1~90화 연재중",
-          "tagline": "전략 0% · 쉬운 1인칭 · 상태창 밑 작은 글씨로 3억에서 5,200억까지 코어 파밍·경매 돈벼락·생중계 드립·서연화 썸으로 달리는 100화 정주행!",
-          "status": "제1부 1~90화 수록 (90편 · 36.7만 자)",
-          "episodeCount": 90,
-          "startEpisode": 1,
-          "totalChars": 366676,
           "chunkSize": 10
         }
       ]
