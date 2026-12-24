@@ -9,34 +9,34 @@
       "englishTitle": "FOOTNOTE · HUNTER",
       "accent": "cyan",
       "cover": "./assets/cover-footnote-hunter.jpg",
-      "badge": "NEW · 연재중 (1~20화)",
-      "shortMeta": "리메이크 1~20화 · 8.1만 자",
+      "badge": "NEW · 1인칭 도파민판 (1~10화)",
+      "shortMeta": "1인칭 도파민판 1~10화 · 4.1만 자",
       "tags": [
         {
-          "text": "현대 판타지 · 아카데미",
+          "text": "전략 0% · 쉬운 1인칭",
           "cls": "tag-cyan"
         },
         {
-          "text": "각주 · 사이다 성장",
+          "text": "코어 파밍 · 경매 돈벼락",
           "cls": "tag-crimson"
         },
         {
-          "text": "쉬운 읽기 리메이크",
+          "text": "생중계 드립 · 서연화 썸",
           "cls": ""
         }
       ],
-      "searchPlaceholder": "회차 번호나 키워드 검색 (예: 1, 서연화, 백시우, 눈꽃, 7층, 채석장)",
+      "searchPlaceholder": "회차 번호나 키워드 검색 (예: 1, 3억, 경매, 서연화, 백시우, 보물섬)",
       "editions": [
         {
           "id": "footnote-hunter",
-          "name": "쉬운 읽기 리메이크 (1~20화)",
-          "shortName": "리메이크판",
-          "badge": "쉬운 리메이크 · 1~20화 연재중",
-          "tagline": "어려운 용어 0% · 술술 읽히는 아카데미 헌터 성장물! F급 강도윤이 상태창 밑 작은 글씨로 0반·서연화·백시우·윤하린과 크래들을 뒤집는 1부 대모험",
-          "status": "제1부 1~20화 수록 (20편 · 8.1만 자)",
-          "episodeCount": 20,
+          "name": "1인칭 초경쾌 도파민판 (1~10화)",
+          "shortName": "1인칭 도파민판",
+          "badge": "전략 0% · 1~10화 연재중",
+          "tagline": "전략 0% · 쉬운 1인칭 · 상태창 밑 작은 글씨로 3억에서 5,200억까지 코어 파밍·경매 돈벼락·생중계 드립·서연화 썸으로 달리는 100화 정주행!",
+          "status": "제1부 1~10화 수록 (10편 · 4.1만 자)",
+          "episodeCount": 10,
           "startEpisode": 1,
-          "totalChars": 81362,
+          "totalChars": 41281,
           "chunkSize": 10
         }
       ]
