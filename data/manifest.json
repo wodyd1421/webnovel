@@ -9,8 +9,8 @@
       "englishTitle": "TOWER · OF · QI",
       "accent": "crimson",
       "cover": "./assets/cover-polite-ripper.jpg",
-      "badge": "NEW · 연재중 (1~20화)",
-      "shortMeta": "1부 1~20화 · 8.2만 자",
+      "badge": "NEW · 연재중 (1~30화)",
+      "shortMeta": "1부 1~30화 · 12.3만 자",
       "tags": [
         {
           "text": "왕도 퓨전 · 내공×마법",
@@ -29,14 +29,14 @@
       "editions": [
         {
           "id": "polite-ripper",
-          "name": "제1부 아카데미·탑 1~10층 (1~20화)",
+          "name": "제1부 아카데미·탑 1~10층 (1~30화)",
           "shortName": "1부 연재본",
-          "badge": "1~20화 연재중",
+          "badge": "1~30화 연재중",
           "tagline": "마나 측정기엔 안 찍히는 내공 보유자 한도현! 묵이·세레나·백야 클랜과 함께 조용히 탑을 오르고 선 넘은 놈만 깔끔하게 참교육하는 1,000화 정통 퓨전 판타지!",
-          "status": "제1부 1~20화 연재중 (20편 · 8.2만 자)",
-          "episodeCount": 20,
+          "status": "제1부 1~30화 연재중 (30편 · 12.3만 자)",
+          "episodeCount": 30,
           "startEpisode": 1,
-          "totalChars": 81843,
+          "totalChars": 122505,
           "chunkSize": 10
         }
       ]
