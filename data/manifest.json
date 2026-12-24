@@ -3,6 +3,45 @@
   "siteBrand": "MY NOVEL ARCHIVE",
   "novels": [
     {
+      "id": "polite-ripper",
+      "title": "아카데미 F급은 내공으로 탑을 오른다",
+      "titleHtml": "아카데미 F급은<br /><span>내공으로 탑을 오른다</span>",
+      "englishTitle": "TOWER · OF · QI",
+      "accent": "crimson",
+      "cover": "./assets/cover-polite-ripper.jpg",
+      "badge": "NEW · 연재중 (1~10화)",
+      "shortMeta": "1부 1~10화 · 4.0만 자",
+      "tags": [
+        {
+          "text": "왕도 퓨전 · 내공×마법",
+          "cls": "tag-cyan"
+        },
+        {
+          "text": "19금 사이다 · 심연의 탑",
+          "cls": "tag-crimson"
+        },
+        {
+          "text": "백야 클랜 · 정실 세레나",
+          "cls": ""
+        }
+      ],
+      "searchPlaceholder": "회차 번호나 키워드 검색 (예: 1, 묵이, 세레나, 백야, 로건, 미아)",
+      "editions": [
+        {
+          "id": "polite-ripper",
+          "name": "제1부 아카데미·탑 1~10층 (1~10화)",
+          "shortName": "1부 연재본",
+          "badge": "1~10화 연재중",
+          "tagline": "교내 양아치·시비 0%! 진짜 명문 아카데미에서 내공×마법과 묵이·세레나·백야 클랜으로 탑을 정복하고, 탑 속 진짜 악당들을 19금 실전으로 격파하는 1,000화 정통 판타지!",
+          "status": "제1부 1~10화 연재중 (10편 · 4.0만 자)",
+          "episodeCount": 10,
+          "startEpisode": 1,
+          "totalChars": 40326,
+          "chunkSize": 10
+        }
+      ]
+    },
+    {
       "id": "footnote-hunter",
       "title": "상태창의 각주를 읽는 헌터",
       "titleHtml": "상태창의 각주를<br /><span>읽는 헌터</span>",
