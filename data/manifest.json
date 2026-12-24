@@ -48,8 +48,8 @@
       "englishTitle": "NECRO · SOCKET",
       "accent": "crimson",
       "cover": "./assets/cover.jpg",
-      "badge": "v12 (30화 1서클) 신작!",
-      "shortMeta": "v12(신작) · v11 · v10 · v8 · v6",
+      "badge": "v12 1~200화 (2부 완결!)",
+      "shortMeta": "v12(200화!) · v11 · v10 · v8 · v6",
       "tags": [
         {
           "text": "다크 판타지",
@@ -64,18 +64,18 @@
           "cls": ""
         }
       ],
-      "searchPlaceholder": "회차 번호나 키워드 검색 (예: 1, 30, 70, 공중교도소, 마르쿠스, 카시안)",
+      "searchPlaceholder": "회차 번호나 키워드 검색 (예: 30, 70, 120, 170, 바벨, 피피, 카시안)",
       "editions": [
         {
           "id": "v12",
-          "name": "v12 · 30화 1서클 쾌속완결판",
-          "shortName": "v12 30화 1서클",
-          "badge": "NEW · 30화 1서클 · 상층구 신작",
-          "tagline": "30화 1서클 각성 · 70화 2서클 돌파 · 71~100화 공중교도소·마르쿠스·4서클 카시안까지 완전 신작 100화!",
-          "status": "1부 100화 완결 (45.1만 자)",
-          "episodeCount": 100,
+          "name": "v12 · 30화 1서클 (1~2부 200화 완결)",
+          "shortName": "v12 200화",
+          "badge": "NEW · 1~200화 완결 · 대륙편",
+          "tagline": "30화 1서클 · 70화 2서클 · 120화 3서클(112층 함락) · 170화 4서클(대륙 일곱 창 격파)까지 200화 대장정!",
+          "status": "1~2부 200화 완결 (90.4만 자)",
+          "episodeCount": 200,
           "startEpisode": 1,
-          "totalChars": 450884,
+          "totalChars": 904498,
           "chunkSize": 10
         },
         {
