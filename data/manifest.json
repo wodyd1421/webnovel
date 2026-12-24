@@ -9,8 +9,8 @@
       "englishTitle": "FOOTNOTE · HUNTER",
       "accent": "cyan",
       "cover": "./assets/cover-footnote-hunter.jpg",
-      "badge": "NEW · 1인칭 도파민판 (1~20화)",
-      "shortMeta": "1인칭 도파민판 1~20화 · 8.3만 자",
+      "badge": "NEW · 1인칭 도파민판 (1~30화)",
+      "shortMeta": "1인칭 도파민판 1~30화 · 12.4만 자",
       "tags": [
         {
           "text": "전략 0% · 쉬운 1인칭",
@@ -29,14 +29,14 @@
       "editions": [
         {
           "id": "footnote-hunter",
-          "name": "1인칭 초경쾌 도파민판 (1~20화)",
+          "name": "1인칭 초경쾌 도파민판 (1~30화)",
           "shortName": "1인칭 도파민판",
-          "badge": "전략 0% · 1~20화 연재중",
+          "badge": "전략 0% · 1~30화 연재중",
           "tagline": "전략 0% · 쉬운 1인칭 · 상태창 밑 작은 글씨로 3억에서 5,200억까지 코어 파밍·경매 돈벼락·생중계 드립·서연화 썸으로 달리는 100화 정주행!",
-          "status": "제1부 1~20화 수록 (20편 · 8.3만 자)",
-          "episodeCount": 20,
+          "status": "제1부 1~30화 수록 (30편 · 12.4만 자)",
+          "episodeCount": 30,
           "startEpisode": 1,
-          "totalChars": 82841,
+          "totalChars": 124422,
           "chunkSize": 10
         }
       ]
