@@ -3,6 +3,45 @@
   "siteBrand": "MY NOVEL ARCHIVE",
   "novels": [
     {
+      "id": "footnote-hunter",
+      "title": "상태창의 각주를 읽는 헌터",
+      "titleHtml": "상태창의 각주를<br /><span>읽는 헌터</span>",
+      "englishTitle": "FOOTNOTE · HUNTER",
+      "accent": "cyan",
+      "cover": "./assets/cover-footnote-hunter.jpg",
+      "badge": "NEW · 연재중 (1~10화)",
+      "shortMeta": "리메이크 1~10화 · 4.2만 자",
+      "tags": [
+        {
+          "text": "현대 판타지 · 아카데미",
+          "cls": "tag-cyan"
+        },
+        {
+          "text": "각주 · 사이다 성장",
+          "cls": "tag-crimson"
+        },
+        {
+          "text": "쉬운 읽기 리메이크",
+          "cls": ""
+        }
+      ],
+      "searchPlaceholder": "회차 번호나 키워드 검색 (예: 1, 서연화, 백시우, 눈꽃, 7층, 채석장)",
+      "editions": [
+        {
+          "id": "footnote-hunter",
+          "name": "쉬운 읽기 리메이크 (1~10화)",
+          "shortName": "리메이크판",
+          "badge": "쉬운 리메이크 · 1~10화 연재중",
+          "tagline": "어려운 용어 0% · 술술 읽히는 아카데미 헌터 성장물! F급 강도윤이 상태창 밑 작은 글씨로 0반·서연화·백시우·윤하린과 크래들을 뒤집는 1부 대모험",
+          "status": "제1부 1~10화 수록 (10편 · 4.2만 자)",
+          "episodeCount": 10,
+          "startEpisode": 1,
+          "totalChars": 41590,
+          "chunkSize": 10
+        }
+      ]
+    },
+    {
       "id": "nemesis9",
       "title": "네메시스-9",
       "titleHtml": "EX급 아공간 초월 도시<br /><span>네메시스-9</span>",
