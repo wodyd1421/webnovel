@@ -48,8 +48,8 @@
       "englishTitle": "NECRO · SOCKET",
       "accent": "crimson",
       "cover": "./assets/cover.jpg",
-      "badge": "v11 신작 100화 완결!",
-      "shortMeta": "v11(신작) · v10 · v8 · v6",
+      "badge": "v12 (30화 1서클) 신작!",
+      "shortMeta": "v12(신작) · v11 · v10 · v8 · v6",
       "tags": [
         {
           "text": "다크 판타지",
@@ -64,13 +64,25 @@
           "cls": ""
         }
       ],
-      "searchPlaceholder": "회차 번호나 키워드 검색 (예: 1, 도박, 유령전차, 꿈세계, 바디스왑, 모르)",
+      "searchPlaceholder": "회차 번호나 키워드 검색 (예: 1, 30, 70, 공중교도소, 마르쿠스, 카시안)",
       "editions": [
+        {
+          "id": "v12",
+          "name": "v12 · 30화 1서클 쾌속완결판",
+          "shortName": "v12 30화 1서클",
+          "badge": "NEW · 30화 1서클 · 상층구 신작",
+          "tagline": "30화 1서클 각성 · 70화 2서클 돌파 · 71~100화 공중교도소·마르쿠스·4서클 카시안까지 완전 신작 100화!",
+          "status": "1부 100화 완결 (45.1만 자)",
+          "episodeCount": 100,
+          "startEpisode": 1,
+          "totalChars": 450884,
+          "chunkSize": 10
+        },
         {
           "id": "v11",
           "name": "v11 · 매 화 색다른 0서클 50화",
           "shortName": "v11 색다른판",
-          "badge": "최신 · 반복 0% · 1부 완결",
+          "badge": "반복 0% · 1부 완결",
           "tagline": "자판기·도박·밀실추리·유령전차·꿈세계·바디스왑·고래도시까지 매번 완전히 새로운 100화!",
           "status": "1부 100화 완결 (45.3만 자)",
           "episodeCount": 100,
