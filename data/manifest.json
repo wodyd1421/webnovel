@@ -3,6 +3,45 @@
   "siteBrand": "MY NOVEL ARCHIVE",
   "novels": [
     {
+      "id": "polite-ripper",
+      "title": "예의 바른 신입생은 선 넘으면 찢는다",
+      "titleHtml": "예의 바른 신입생은<br /><span>선 넘으면 찢는다</span>",
+      "englishTitle": "POLITE · RIPPER",
+      "accent": "crimson",
+      "cover": "./assets/cover-polite-ripper.jpg",
+      "badge": "NEW · 연재중 (1~20화)",
+      "shortMeta": "1부 1~20화 · 8.6만 자",
+      "tags": [
+        {
+          "text": "19금 사이다 · 착각계",
+          "cls": "tag-crimson"
+        },
+        {
+          "text": "마무융합 · 심연의 탑",
+          "cls": "tag-cyan"
+        },
+        {
+          "text": "청예 클랜 · 정실 세레나",
+          "cls": ""
+        }
+      ],
+      "searchPlaceholder": "회차 번호나 키워드 검색 (예: 1, 묵이, 세레나, 청예, 마무쌍환, 카시안)",
+      "editions": [
+        {
+          "id": "polite-ripper",
+          "name": "제1부 아카데미·심연 1~10층 (1~20화)",
+          "shortName": "1부 연재본",
+          "badge": "1~20화 실시간 업로드",
+          "tagline": "평소엔 극존칭 모범 F급, 선 넘으면 웃으며 사지 분쇄! 마나 서클 × 하단전 내공 융합과 독설 영물 묵이, 청예 클랜과 정실 세레나가 함께하는 1,000화 대장정!",
+          "status": "제1부 1~20화 연재중 (20편 · 8.6만 자)",
+          "episodeCount": 20,
+          "startEpisode": 1,
+          "totalChars": 85548,
+          "chunkSize": 10
+        }
+      ]
+    },
+    {
       "id": "footnote-hunter",
       "title": "상태창의 각주를 읽는 헌터",
       "titleHtml": "상태창의 각주를<br /><span>읽는 헌터</span>",
@@ -37,45 +76,6 @@
           "episodeCount": 90,
           "startEpisode": 1,
           "totalChars": 366676,
-          "chunkSize": 10
-        }
-      ]
-    },
-    {
-      "id": "polite-ripper",
-      "title": "예의 바른 신입생은 선 넘으면 찢는다",
-      "titleHtml": "예의 바른 신입생은<br /><span>선 넘으면 찢는다</span>",
-      "englishTitle": "POLITE · RIPPER",
-      "accent": "crimson",
-      "cover": "./assets/cover-polite-ripper.jpg",
-      "badge": "NEW · 연재중 (1~10화)",
-      "shortMeta": "1부 1~10화 · 4.3만 자",
-      "tags": [
-        {
-          "text": "19금 사이다 · 착각계",
-          "cls": "tag-crimson"
-        },
-        {
-          "text": "마무융합 · 심연의 탑",
-          "cls": "tag-cyan"
-        },
-        {
-          "text": "청예 클랜 · 정실 세레나",
-          "cls": ""
-        }
-      ],
-      "searchPlaceholder": "회차 번호나 키워드 검색 (예: 1, 묵이, 세레나, 청예, 마무쌍환, 카시안)",
-      "editions": [
-        {
-          "id": "polite-ripper",
-          "name": "제1부 아카데미·심연 1~10층 (1~10화)",
-          "shortName": "1부 연재본",
-          "badge": "1~10화 실시간 업로드",
-          "tagline": "평소엔 극존칭 모범 F급, 선 넘으면 웃으며 사지 분쇄! 마나 서클 × 하단전 내공 융합과 독설 영물 묵이, 청예 클랜과 정실 세레나가 함께하는 1,000화 대장정!",
-          "status": "제1부 1~10화 연재중 (10편 · 4.3만 자)",
-          "episodeCount": 10,
-          "startEpisode": 1,
-          "totalChars": 42816,
           "chunkSize": 10
         }
       ]
