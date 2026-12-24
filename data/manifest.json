@@ -9,8 +9,8 @@
       "englishTitle": "TOWER · OF · QI",
       "accent": "crimson",
       "cover": "./assets/cover-polite-ripper.jpg",
-      "badge": "NEW · 연재중 (1~90화)",
-      "shortMeta": "1부 1~90화 · 37.1만 자",
+      "badge": "NEW · 제1부 완결 (1~100화)",
+      "shortMeta": "1부 1~100화 · 41.1만 자",
       "tags": [
         {
           "text": "왕도 퓨전 · 내공×마법",
@@ -29,14 +29,14 @@
       "editions": [
         {
           "id": "polite-ripper",
-          "name": "제1부 아카데미·탑 1~10층 (1~90화)",
+          "name": "제1부 아카데미·탑 1~10층 (1~100화)",
           "shortName": "1부 연재본",
-          "badge": "1~90화 연재중",
+          "badge": "1~100화 완결",
           "tagline": "교내 양아치·시비 0%! 진짜 명문 아카데미에서 내공×마법과 묵이·세레나·백야 클랜으로 탑을 정복하고, 탑 속 진짜 악당들을 19금 실전으로 격파하는 1,000화 정통 판타지!",
-          "status": "제1부 1~90화 연재중 (90편 · 37.1만 자)",
-          "episodeCount": 90,
+          "status": "제1부 1~100화 완결 (100편 · 41.1만 자)",
+          "episodeCount": 100,
           "startEpisode": 1,
-          "totalChars": 371046,
+          "totalChars": 411492,
           "chunkSize": 10
         }
       ]
