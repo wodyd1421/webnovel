@@ -9,8 +9,8 @@
       "englishTitle": "TOWER · OF · QI",
       "accent": "crimson",
       "cover": "./assets/cover-polite-ripper.jpg",
-      "badge": "NEW · 제2부 연재중 (1~140화)",
-      "shortMeta": "1~2부 1~140화 · 58.1만 자",
+      "badge": "NEW · 제2부 연재중 (1~150화)",
+      "shortMeta": "1~2부 1~150화 · 62.2만 자",
       "tags": [
         {
           "text": "왕도 퓨전 · 내공×마법",
@@ -29,14 +29,14 @@
       "editions": [
         {
           "id": "polite-ripper",
-          "name": "제1~2부 아카데미·이세계 원정 (1~140화)",
+          "name": "제1~2부 아카데미·이세계 원정 (1~150화)",
           "shortName": "1~2부 연재본",
-          "badge": "1~140화 연재중",
+          "badge": "1~150화 연재중",
           "tagline": "교내 양아치·시비·로맨스 0%! 진짜 명문 아카데미에서 내공×마법과 백야 클랜, 그리고 정정당당한 천재 라이벌 카이렌과 탑을 경쟁 등반하며 진짜 악당들을 19금 실전으로 격파하는 1,000화 정통 판타지!",
-          "status": "제1~2부 1~140화 연재중 (140편 · 58.1만 자)",
-          "episodeCount": 140,
+          "status": "제1~2부 1~150화 연재중 (150편 · 62.2만 자)",
+          "episodeCount": 150,
           "startEpisode": 1,
-          "totalChars": 580584,
+          "totalChars": 622161,
           "chunkSize": 10
         }
       ]
