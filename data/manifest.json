@@ -9,8 +9,8 @@
       "englishTitle": "FOOTNOTE · HUNTER",
       "accent": "cyan",
       "cover": "./assets/cover-footnote-hunter.jpg",
-      "badge": "NEW · 연재중 (1~10화)",
-      "shortMeta": "리메이크 1~10화 · 4.2만 자",
+      "badge": "NEW · 연재중 (1~20화)",
+      "shortMeta": "리메이크 1~20화 · 8.1만 자",
       "tags": [
         {
           "text": "현대 판타지 · 아카데미",
@@ -29,14 +29,14 @@
       "editions": [
         {
           "id": "footnote-hunter",
-          "name": "쉬운 읽기 리메이크 (1~10화)",
+          "name": "쉬운 읽기 리메이크 (1~20화)",
           "shortName": "리메이크판",
-          "badge": "쉬운 리메이크 · 1~10화 연재중",
+          "badge": "쉬운 리메이크 · 1~20화 연재중",
           "tagline": "어려운 용어 0% · 술술 읽히는 아카데미 헌터 성장물! F급 강도윤이 상태창 밑 작은 글씨로 0반·서연화·백시우·윤하린과 크래들을 뒤집는 1부 대모험",
-          "status": "제1부 1~10화 수록 (10편 · 4.2만 자)",
-          "episodeCount": 10,
+          "status": "제1부 1~20화 수록 (20편 · 8.1만 자)",
+          "episodeCount": 20,
           "startEpisode": 1,
-          "totalChars": 41590,
+          "totalChars": 81362,
           "chunkSize": 10
         }
       ]
