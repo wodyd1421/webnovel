@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;600;700;800&family=Noto+Serif+KR:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=20261225wt2" />
+  <link rel="stylesheet" href="./styles.css?v=20261225w3" />
 </head>
 <body>
   <!-- ================= LIBRARY / HOME VIEW ================= -->
@@ -217,6 +217,16 @@
       </div>
 
       <div class="setting-group">
+        <label>본문 너비 (좌우 여백)</label>
+        <div class="font-pills width-pills" id="widthPills">
+          <button class="font-pill" data-width-val="narrow">좁게</button>
+          <button class="font-pill" data-width-val="medium">보통</button>
+          <button class="font-pill" data-width-val="wide">넓게</button>
+          <button class="font-pill" data-width-val="full">꽉 차게</button>
+        </div>
+      </div>
+
+      <div class="setting-group">
         <div class="slider-label-row">
           <label for="fontSizeSlider">글자 크기</label>
           <span id="fontSizeVal">18px</span>
@@ -322,6 +332,6 @@
   <!-- Toast -->
   <div class="toast" id="toast"></div>
 
-  <script src="./app.js?v=20261225wt2"></script>
+  <script src="./app.js?v=20261225w3"></script>
 </body>
 </html>

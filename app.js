@@ -13,9 +13,17 @@
   const DEFAULT_SETTINGS = {
     theme: 'amoled',
     font: 'sans',
+    width: 'wide',
     size: 18,
     lineHeight: 1.85,
     paraGap: 1.05,
+  };
+
+  const READER_WIDTHS = {
+    narrow: '720px',
+    medium: '960px',
+    wide: '1180px',
+    full: '100%',
   };
 
   const FONT_FAMILIES = {
@@ -198,12 +206,17 @@
     document.documentElement.style.setProperty('--reader-size', `${s.size}px`);
     document.documentElement.style.setProperty('--reader-lh', String(s.lineHeight));
     document.documentElement.style.setProperty('--reader-para-gap', `${s.paraGap}em`);
+    const widthKey = s.width && READER_WIDTHS[s.width] ? s.width : 'wide';
+    document.documentElement.style.setProperty('--reader-max-w', READER_WIDTHS[widthKey]);
 
     document.querySelectorAll('#themePills .theme-pill').forEach((btn) => {
       btn.classList.toggle('active', btn.dataset.themeVal === s.theme);
     });
     document.querySelectorAll('#fontPills .font-pill').forEach((btn) => {
       btn.classList.toggle('active', btn.dataset.fontVal === s.font);
+    });
+    document.querySelectorAll('#widthPills .font-pill').forEach((btn) => {
+      btn.classList.toggle('active', btn.dataset.widthVal === widthKey);
     });
     $('fontSizeSlider').value = s.size;
     $('fontSizeVal').textContent = `${s.size}px`;
@@ -1260,6 +1273,14 @@
     document.querySelectorAll('#fontPills .font-pill').forEach((btn) => {
       btn.addEventListener('click', () => {
         state.settings.font = btn.dataset.fontVal;
+        saveJSON(STORAGE_KEYS.settings, state.settings);
+        applySettings();
+      });
+    });
+
+    document.querySelectorAll('#widthPills .font-pill').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.settings.width = btn.dataset.widthVal;
         saveJSON(STORAGE_KEYS.settings, state.settings);
         applySettings();
       });
