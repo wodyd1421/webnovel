@@ -3,6 +3,57 @@
   "siteBrand": "MY NOVEL ARCHIVE",
   "novels": [
     {
+      "id": "demon-horn",
+      "title": "버림받은 마왕의 뿔은 약을 판다",
+      "titleHtml": "버림받은 마왕의 뿔은<br /><span>약을 판다</span>",
+      "englishTitle": "HORN · OF · THE · DEMON",
+      "accent": "crimson",
+      "cover": "./assets/cover-demon-horn.jpg",
+      "badge": "NEW · 제1부 연재중 (1~25화)",
+      "shortMeta": "1부 1~25화 · 12.2만 자 (1,000화 대장정)",
+      "tags": [
+        {
+          "text": "이종족 현대판타지 · 느와르",
+          "cls": "tag-crimson"
+        },
+        {
+          "text": "마검사 · 카드술사 · 비약 연금",
+          "cls": "tag-cyan"
+        },
+        {
+          "text": "정통 회복·복수 · 1,000화 대장정",
+          "cls": ""
+        }
+      ],
+      "searchPlaceholder": "회차 번호나 키워드 검색 (예: 1, 10, 50, 영환, 그로쉬, 베로니카, 흑아, 월식수)",
+      "editions": [
+        {
+          "id": "demon-horn",
+          "name": "제1부 미아동·강북·북한산편 (1~25화)",
+          "shortName": "1부 1~25화",
+          "badge": "1~25화 연재중",
+          "tagline": "스컬[공작]급 마물을 막아 내고 반불구가 되어 버림받은 전직 최강자 이성진! 미아동 호박 나이트 앞에서 경동시장 약초 비약을 팔며 마녀·오크·엘프·마족과 얽혀 몸을 고치고 배신자들의 목에 칼을 꽂는 1,000화 정통 회복·복수 현대 판타지!",
+          "status": "제1부 1~25화 연재중 (25편 · 12.2만 자)",
+          "episodeCount": 25,
+          "startEpisode": 1,
+          "totalChars": 122340,
+          "chunkSize": 10
+        },
+        {
+          "id": "demon-horn-orig",
+          "name": "제1화 원작 원문 보존판 (무수정)",
+          "shortName": "1화 원문 보존",
+          "badge": "원문 보존 · 1화",
+          "tagline": "작가가 최초 작성한 제1화 원문을 오탈자·문장 수정 없이 그대로 보존한 아카이브 에디션",
+          "status": "제1화 원작 원문 (1편 · 6,245자)",
+          "episodeCount": 1,
+          "startEpisode": 1,
+          "totalChars": 6245,
+          "chunkSize": 10
+        }
+      ]
+    },
+    {
       "id": "polite-ripper",
       "title": "아카데미 F급은 내공으로 탑을 오른다",
       "titleHtml": "아카데미 F급은<br /><span>내공으로 탑을 오른다</span>",
