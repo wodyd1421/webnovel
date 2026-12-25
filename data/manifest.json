@@ -9,8 +9,8 @@
       "englishTitle": "HORN · OF · THE · DEMON",
       "accent": "crimson",
       "cover": "./assets/cover-demon-horn.jpg",
-      "badge": "NEW · 제1부 연재중 (1~50화)",
-      "shortMeta": "1부 1~50화 · 24.2만 자 (1,000화 대장정)",
+      "badge": "NEW · 제1부 연재중 (1~75화)",
+      "shortMeta": "1부 1~75화 · 36.1만 자 (1,000화 대장정)",
       "tags": [
         {
           "text": "이종족 현대판타지 · 느와르",
@@ -29,14 +29,14 @@
       "editions": [
         {
           "id": "demon-horn",
-          "name": "제1부 미아동·강북·북한산편 (1~50화)",
-          "shortName": "1부 1~50화",
-          "badge": "1~50화 연재중",
+          "name": "제1부 미아동·강북·북한산편 (1~75화)",
+          "shortName": "1부 1~75화",
+          "badge": "1~75화 연재중",
           "tagline": "스컬[공작]급 마물을 막아 내고 반불구가 되어 버림받은 전직 최강자 이성진! 미아동 호박 나이트 앞에서 경동시장 약초 비약을 팔며 마녀·오크·엘프·마족과 얽혀 몸을 고치고 배신자들의 목에 칼을 꽂는 1,000화 정통 회복·복수 현대 판타지!",
-          "status": "제1부 1~50화 연재중 (50편 · 24.2만 자)",
-          "episodeCount": 50,
+          "status": "제1부 1~75화 연재중 (75편 · 36.1만 자)",
+          "episodeCount": 75,
           "startEpisode": 1,
-          "totalChars": 242480,
+          "totalChars": 361194,
           "chunkSize": 10
         },
         {
